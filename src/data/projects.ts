@@ -18,6 +18,8 @@ export interface Project {
   liveUrl?: string;
   /** Text for the liveUrl button. Defaults to "Live Demo". */
   liveLabel?: string;
+  /** Own cover image (import or /public path). Without it, ProjectThumbnail falls back to the intro video still, then to the blueprint placeholder. */
+  thumbnail?: string;
   color: string;
   accent: string;
 }
