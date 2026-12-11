@@ -86,7 +86,7 @@ const ProjectsSection = () => {
             <button type="button" onClick={() => go(index - 1)} aria-label="Previous project" className="bp-hover-fill flex h-12 w-12 items-center justify-center border-2 border-border bp-line-text" style={{ background: "var(--bp-bg)" }}>
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="Next project" className="bp-hover-invert flex h-12 w-12 items-center justify-center border-2 border-border" style={{ background: "var(--bp-line)", color: "var(--bp-on-line)" }}>
+            <button type="button" onClick={() => go(index + 1)} aria-label="Next project" className="bp-hover-fill flex h-12 w-12 items-center justify-center border-2 border-border bp-line-text" style={{ background: "var(--bp-bg)" }}>
               <ChevronRight size={20} aria-hidden="true" />
             </button>
           </div>

@@ -73,7 +73,7 @@ const Header = () => {
                   {item.label}
                 </NavLink>
               ))}
-              <a href="#contact" className="bp-hover-fill bp-mono bp-line-text px-2 py-3 text-[13px] font-medium uppercase tracking-[0.08em] no-underline hover:underline hover:underline-offset-[6px]">
+              <a href="#contact" className={desktopLink({ isActive: false })}>
                 Contact
               </a>
             </nav>
@@ -112,7 +112,7 @@ const Header = () => {
                 )}
               </NavLink>
             ))}
-            <a href="#contact" onClick={() => setMenuOpen(false)} className={mobileLink({ isActive: false }).replace("bp-ink", "bp-line-text")}>
+            <a href="#contact" onClick={() => setMenuOpen(false)} className={mobileLink({ isActive: false })}>
               Contact
               <span aria-hidden="true">→</span>
             </a>
