@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Project preview: preview image coming soon">
+<defs><pattern id="mi0" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="rgba(29,78,216,0.08)" stroke-width="1"/></pattern>
+<pattern id="ma0" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="rgba(29,78,216,0.18)" stroke-width="1"/></pattern></defs>
+<rect width="640" height="360" fill="#FFFFFF"/><rect width="640" height="360" fill="url(#mi0)"/><rect width="640" height="360" fill="url(#ma0)"/>
+<rect x="16" y="16" width="608" height="328" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<path d="M16 34V16H34M606 16H624V34M624 326V344H606M34 344H16V326" fill="none" stroke="#1D4ED8" stroke-width="4"/>
+<g fill="none" stroke="#1D4ED8" stroke-width="2.5">
+<path d="M202 80 L262 112 L262 186 L202 218 L142 186 L142 112 Z" fill="#FFFFFF"/>
+<path d="M142 112 L202 144 L262 112 M202 144 V218" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M118 250 H286 M118 244 V256 M286 244 V256" stroke-width="1.5"/></g>
+<text x="202" y="272" fill="#1D4ED8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">1:1</text>
+<text x="344" y="90" fill="#1D4ED8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="2">PART — · OTHERS</text>
+<text x="344" y="132" fill="#0B1F44" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="28" font-weight="700">Project preview</text>
+<g transform="translate(344 174)"><rect width="164" height="28" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="5 4"/><text x="82" y="18.5" fill="#1D4ED8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5" text-anchor="middle">PREVIEW PENDING</text></g>
+<g font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1"><rect x="344" y="268" width="264" height="60" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+<line x1="344" y1="298" x2="608" y2="298" stroke="#1D4ED8" stroke-width="1"/><line x1="476" y1="298" x2="476" y2="328" stroke="#1D4ED8" stroke-width="1"/>
+<text x="354" y="288" fill="#3B4A66">DRAWN BY</text><text x="598" y="288" fill="#0B1F44" text-anchor="end" font-weight="500">BRUCE NG / THE BUILDER</text>
+<text x="354" y="317" fill="#3B4A66">SHEET</text><text x="466" y="317" fill="#0B1F44" text-anchor="end">—</text>
+<text x="486" y="317" fill="#3B4A66">SCALE</text><text x="598" y="317" fill="#0B1F44" text-anchor="end">1:1</text></g>
+</svg>
