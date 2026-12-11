@@ -46,7 +46,7 @@ const CertificatesSection = () => {
             }`}
           >
             <span className="bp-mono bp-line-text text-xs md:text-[13px]">C-{String(i + 1).padStart(2, "0")}</span>
-            <a href={cert.url} target="_blank" rel="noreferrer" className="bp-ink text-base font-bold leading-snug underline-offset-4 hover:underline md:text-lg">
+            <a href={cert.url} target="_blank" rel="noreferrer" className="bp-hover-link bp-ink self-start text-base font-bold leading-snug underline underline-offset-4 md:text-lg">
               {cert.title}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>

@@ -11,10 +11,10 @@ const Footer = () => {
         </div>
         <div className="flex flex-col gap-1 md:col-span-4 md:col-start-9">
           <nav aria-label="Social" className="bp-mono flex gap-6 text-sm md:flex-col md:gap-1">
-            <a href="https://github.com/phuocnguyen2201" className="bp-ink py-2.5 underline underline-offset-4">
+            <a href="https://github.com/phuocnguyen2201" className="bp-hover-link bp-ink self-start py-2.5 underline underline-offset-4">
               GitHub <span aria-hidden="true">↗</span>
             </a>
-            <a href="https://www.linkedin.com/in/phuocnguyen2201/" className="bp-ink py-2.5 underline underline-offset-4">
+            <a href="https://www.linkedin.com/in/phuocnguyen2201/" className="bp-hover-link bp-ink self-start py-2.5 underline underline-offset-4">
               LinkedIn <span aria-hidden="true">↗</span>
             </a>
           </nav>
