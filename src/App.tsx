@@ -15,7 +15,7 @@ function App() {
   return (
     <>
       <ThemeProvider>
-        <BrowserRouter basename='/portfolio/'>
+        <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/portfolio" element={<Index />} />
