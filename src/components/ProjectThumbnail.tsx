@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import type { Project } from "../data/projects";
 import { useTheme } from "../context/useTheme";
 import { toYouTubeEmbedUrl } from "../lib/youtube";
@@ -51,17 +51,22 @@ const ProjectThumbnail = ({ project, part = "", className = "", decorative = fal
   const { isDark } = useTheme();
   const uid = useId().replace(/:/g, "");
   const imageAlt = decorative ? "" : `${project.title} preview`;
+  // If the image fails to load (removed video, blocked host), fall back to the placeholder sheet.
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   const src = project.thumbnail ?? youTubeStill(project.introVideoUrl);
-  if (src) {
+  if (src && failedSrc !== src) {
     return (
-      <img
-        src={src}
-        alt={imageAlt}
-        loading="lazy"
-        decoding="async"
-        className={`block w-full aspect-video object-cover ${className}`}
-      />
+      <div className={`aspect-video w-full overflow-hidden ${className}`} style={{ background: "var(--bp-soft, transparent)" }}>
+        <img
+          src={src}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailedSrc(src)}
+          className="block h-full w-full object-cover"
+        />
+      </div>
     );
   }
 

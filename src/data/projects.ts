@@ -274,3 +274,17 @@ export const projects: Project[] = [
     "accent": "bg-primary"
   },
 ];
+
+/** Drawing-sheet letter for a project ("A" for the first entry, "B" for the second, …). */
+export const projectPart = (slug: string): string => {
+  const index = projects.findIndex((p) => p.slug === slug);
+  return index < 0 ? "" : String.fromCharCode(65 + (index % 26));
+};
+
+export const projectTypeLabel: Record<Project["type"], string> = {
+  mobile: "Mobile",
+  web: "Web",
+  ai: "AI",
+  experience: "Experience",
+  others: "Others",
+};

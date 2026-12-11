@@ -1,89 +1,124 @@
-import { Link, useLocation } from "react-router-dom";
-import { Moon, Sun, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "../context/useTheme";
-import { useState } from "react";
+
+const navItems = [
+  { label: "Home", to: "/", end: true },
+  { label: "Projects", to: "/projects", end: false },
+  { label: "Accessibility", to: "/accessibility", end: true },
+];
+
+const desktopLink = ({ isActive }: { isActive: boolean }) =>
+  `bp-mono text-[13px] tracking-[0.08em] uppercase px-2 py-3 ${
+    isActive
+      ? "bp-line-text underline underline-offset-[6px] decoration-2"
+      : "bp-ink no-underline hover:underline hover:underline-offset-[6px]"
+  }`;
+
+const mobileLink = ({ isActive }: { isActive: boolean }) =>
+  `flex items-center justify-between min-h-[56px] border-b-[1.5px] border-dashed border-border bp-mono text-lg font-medium uppercase no-underline ${
+    isActive ? "bp-line-text" : "bp-ink"
+  }`;
 
 const Header = () => {
   const { isDark, toggle } = useTheme();
-  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  const navItems = [
-    { label: "Home", path: "/" },
-    { label: "Projects", path: "/projects" },
-    { label: "Skills Lab", path: "/skills" },
-    { label: "Accessibility", path: "/accessibility" },
-  ];
+  // Escape closes the menu and returns focus to its button.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label="Dark mode"
+      aria-pressed={isDark}
+      className="flex h-11 w-11 items-center justify-center border-2 border-border bp-line-text"
+      style={{ background: "var(--bp-bg)" }}
+    >
+      {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+    </button>
+  );
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background border-b-[3px] border-border">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="font-heading font-bold text-xl tracking-tight">
-          <span className="text-primary">◆</span> Portfolio
-        </Link>
+    <header id="top">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 bp-btn-primary"
+      >
+        Skip to content
+      </a>
+      <div className="bp-container">
+        <div className="flex items-center justify-between gap-4 border-b-[1.5px] border-dashed border-border py-3 md:py-6">
+          <Link to="/" className="bp-mono bp-ink py-3 text-sm font-medium no-underline md:text-base">
+            BRUCE NG <span className="bp-line-text">/</span> <span className="hidden sm:inline">THE </span>BUILDER
+          </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className={`brutal-btn text-xs border-[2px] px-4 py-2 ${
-                location.pathname === item.path
-                  ? "bg-accent text-black"
-                  : "bg-background text-foreground hover:bg-muted"
-              }`}
+          <div className="hidden items-center gap-5 md:flex">
+            <nav aria-label="Main" className="flex items-center gap-3">
+              {navItems.map((item) => (
+                <NavLink key={item.to} to={item.to} end={item.end} className={desktopLink}>
+                  {item.label}
+                </NavLink>
+              ))}
+              <a href="#contact" className="bp-mono bp-line-text px-2 py-3 text-[13px] font-medium uppercase tracking-[0.08em] no-underline hover:underline hover:underline-offset-[6px]">
+                Contact
+              </a>
+            </nav>
+            {themeButton}
+          </div>
+
+          <div className="flex items-center gap-2 md:hidden">
+            {themeButton}
+            <button
+              ref={menuButton}
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label="Menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              className="flex h-11 w-11 items-center justify-center border-2 border-border"
+              style={{
+                background: menuOpen ? "var(--bp-line)" : "var(--bp-bg)",
+                color: menuOpen ? "var(--bp-on-line)" : "var(--bp-line)",
+              }}
             >
-              {item.label}
-            </Link>
-          ))}
-          <button
-            onClick={toggle}
-            className="brutal-btn border-[2px] px-3 py-2 bg-primary text-accent-foreground ml-2"
-            aria-label="Toggle theme"
-          >
-            {isDark ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-        </nav>
-
-        {/* Mobile */}
-        <div className="flex md:hidden items-center gap-2">
-          <button
-            onClick={toggle}
-            className="brutal-btn border-[2px] px-3 py-2 bg-accent text-accent-foreground"
-            aria-label="Toggle theme"
-          >
-            {isDark ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="brutal-btn border-[2px] px-3 py-2 bg-background"
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <X size={16} /> : <Menu size={16} />}
-          </button>
+              {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
+
+        {menuOpen && (
+          <nav id="mobile-nav" aria-label="Main" className="border-b-2 border-border pb-6 pt-2 md:hidden" style={{ background: "var(--bp-bg)" }}>
+            {navItems.map((item) => (
+              <NavLink key={item.to} to={item.to} end={item.end} className={mobileLink} onClick={() => setMenuOpen(false)}>
+                {({ isActive }) => (
+                  <>
+                    {item.label}
+                    <span aria-hidden="true">{isActive ? "●" : "→"}</span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+            <a href="#contact" onClick={() => setMenuOpen(false)} className={mobileLink({ isActive: false }).replace("bp-ink", "bp-line-text")}>
+              Contact
+              <span aria-hidden="true">→</span>
+            </a>
+          </nav>
+        )}
       </div>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="md:hidden border-t-[3px] border-border bg-background px-6 py-4 flex flex-col gap-2">
-          {navItems.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              onClick={() => setMenuOpen(false)}
-              className={`brutal-btn text-xs border-[2px] px-4 py-2 text-center ${
-                location.pathname === item.path
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-background text-foreground"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      )}
     </header>
   );
 };

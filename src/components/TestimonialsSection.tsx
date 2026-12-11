@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { Quote } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 
 const testimonials = [
   {
@@ -13,46 +12,29 @@ knew were needed in order for the team to be successful. He also led a large FPT
 successfully. I can confidently say that without his leadership, resilient dedication, team
 mentality, and extreme ownership of not only tasks but entire workstreams, that this project
 would not have been as successful.`,
-    color: "bg-primary",
   }
 ];
 
 const TestimonialsSection = () => {
   return (
-    <section className="section-container" id="testimonials">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <h2 className="font-heading text-4xl md:text-5xl font-bold mb-4">
-          What People <span className="text-secondary">Say</span>
-        </h2>
-        <p className="text-muted-foreground text-lg mb-12 max-w-lg">
-          Feedback from colleagues and clients I've had the pleasure of working with.
-        </p>
-      </motion.div>
-
-      <div className="grid grid-cols-1">
-        {testimonials.map((t, idx) => (
-          <motion.blockquote
-            key={t.name}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: idx * 0.1 }}
-            className="brutal-card relative"
-          >
-            <div className={`${t.color} w-10 h-10 border-[3px] border-border flex items-center justify-center mb-4`} style={{ boxShadow: 'var(--shadow-brutal)' }}>
-              <Quote size={16} className="text-foreground" />
+    <section id="testimonials" aria-labelledby="testimonials-title">
+      <SectionHeading id="testimonials-title" label="Sheet 04 — Field report" title="What people say" />
+      <div className="flex flex-col gap-6">
+        {testimonials.map((t) => (
+          <figure key={t.name} className="bp-panel m-0 grid gap-3.5 p-5 md:grid-cols-[64px_minmax(0,1fr)] md:gap-x-6 md:p-10">
+            <span aria-hidden="true" className="bp-line-text text-[56px] font-bold leading-[0.6] md:text-[72px] md:leading-[0.8]">
+              “
+            </span>
+            <div className="flex flex-col gap-5">
+              <blockquote className="m-0 text-[17px] leading-relaxed md:text-xl">{t.text.replace(/\s+/g, " ")}</blockquote>
+              <figcaption className="bp-mono bp-muted text-[13px] leading-normal md:text-sm">
+                <strong className="bp-ink">{t.name}</strong>
+                <span className="hidden md:inline"> — </span>
+                <br className="md:hidden" />
+                {t.role}
+              </figcaption>
             </div>
-            <p className="text-sm leading-relaxed mb-6 text-foreground/90">"{t.text}"</p>
-            <footer>
-              <p className="font-heading font-bold text-sm">{t.name}</p>
-              <p className="text-muted-foreground text-xs">{t.role}</p>
-            </footer>
-          </motion.blockquote>
+          </figure>
         ))}
       </div>
     </section>

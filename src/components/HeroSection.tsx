@@ -1,64 +1,53 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import avatarImage from "../assets/avatar/Bruce_Ng_1.jpg";
-import { useTheme } from "../context/useTheme";
-
 
 const HeroSection = () => {
-    const { isDark } = useTheme();
-
   return (
-    <section className="section-container relative overflow-hidden min-h-[90vh] flex items-center">
-      {/* Geometric decorations */}
-      <div className="geometric-circle w-32 h-32 bg-primary/20 -top-8 -right-8 animate-spin-slow" />
-      <div className="hidden md:block geometric-square w-20 h-20 bg-accent/30 top-40 right-20 rotate-12" />
-      <div className="geometric-circle w-16 h-16 bg-secondary/25 bottom-20 left-10 animate-bounce-subtle" />
-      <div className="geometric-square w-12 h-12 bg-primary/15 bottom-40 right-40 -rotate-6" />
+    <section aria-labelledby="hero-title" className="flex flex-col gap-10 pb-4 pt-7 md:flex-row md:items-center md:gap-14 md:pt-12">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="flex flex-1 flex-col gap-5"
+      >
+        <span className="bp-label">Sheet 01 — Status: available for work</span>
+        <h1 id="hero-title" className="m-0 text-[38px] font-bold leading-[1.06] tracking-[-0.01em] md:text-[58px]">
+          I draw the plan,<br className="hidden md:block" /> then I build it —<br className="hidden md:block" /> and test every joint.
+        </h1>
+        <p className="bp-muted m-0 max-w-[540px] text-base leading-relaxed md:text-[17px]">
+          Documents first, MVP second. Quality-focused developer for web, mobile, test automation and accessibility.
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link to="/projects" className="bp-btn-primary">
+            View projects <span aria-hidden="true">→</span>
+          </Link>
+          <a href="#contact" className="bp-btn-secondary">
+            Get in touch
+          </a>
+        </div>
+      </motion.div>
 
-      <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center w-full">
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="tag-badge bg-accent text-accent-foreground inline-block mb-6">
-            Available for work
-          </div>
-          <h1 className="font-heading text-5xl md:text-7xl font-bold leading-[0.95] mb-6">
-            Hi, I'm{" "}
-            <span className="brutal-underline">Bruce</span>
-            <br />
-            <span className={`${isDark ? 'text-primary' : 'text-secondary'} transition-colors duration-300`}>Nguyen</span>
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-md mb-8 font-body">
-            A quality-focused developer who loves to build digital experiences. 
-            I craft interfaces that are functional, accessible, and unforgettable.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#projects" className="brutal-btn-primary">
-              View Projects
-            </a>
-            <a href="#contact" className="brutal-btn-secondary">
-              Get in Touch
-            </a>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, rotate: -5 }}
-          animate={{ opacity: 1, rotate: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="relative block mx-auto md:mx-0"
-        >
-          <div className="brutal-card bg-primary/10 max-w-[380px] mx-auto md:ml-auto flex items-center justify-center">
-            <div className="text-[120px] font-heading font-bold text-primary/30 select-none">
-              {<img src={avatarImage} alt="Bruce Avatar" className="w-full h-full object-cover object-top" />}
-            </div>
-            {/* Overlapping geometric shapes */}
-            <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-accent border-[3px] border-border" style={{ boxShadow: 'var(--shadow-brutal)' }} />
-            <div className="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-secondary border-[3px] border-border" style={{ boxShadow: 'var(--shadow-brutal)' }} />
-          </div>
-        </motion.div>
-      </div>
+      <motion.figure
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+        className="bp-panel relative m-0 w-full p-3 md:w-[320px] md:shrink-0 md:p-4"
+      >
+        <span aria-hidden="true" className="bp-corner -left-[7px] -top-[7px]" />
+        <span aria-hidden="true" className="bp-corner -bottom-[7px] -right-[7px]" />
+        <img
+          src={avatarImage}
+          alt="Portrait of Bruce Nguyen"
+          width={320}
+          height={340}
+          className="block h-[360px] w-full object-cover object-top md:h-[340px]"
+        />
+        <figcaption aria-hidden="true" className="bp-mono bp-line-text mt-3 flex justify-between text-xs tracking-[0.08em]">
+          <span>FIG. 1 — BUILDER</span>
+          <span>SCALE 1:1</span>
+        </figcaption>
+      </motion.figure>
     </section>
   );
 };

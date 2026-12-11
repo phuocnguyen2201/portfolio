@@ -5,7 +5,7 @@ import path from "node:path";
 import { projects } from "../src/data/projects.ts"; // Node >= 22.18 strips TS types natively
 
 const SITE = "https://brucengthebuilder.one/";
-const routes = ["projects", "skills", "accessibility", ...projects.map((p) => `project/${p.slug}`)];
+const routes = ["projects", "accessibility", ...projects.map((p) => `project/${p.slug}`)];
 
 const html = fs.readFileSync("dist/index.html", "utf8");
 const canonical = `<link rel="canonical" href="${SITE}" />`;
