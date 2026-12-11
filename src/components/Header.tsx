@@ -10,14 +10,14 @@ const navItems = [
 ];
 
 const desktopLink = ({ isActive }: { isActive: boolean }) =>
-  `bp-mono text-[13px] tracking-[0.08em] uppercase px-2 py-3 ${
+  `bp-hover-fill bp-mono text-[13px] tracking-[0.08em] uppercase px-2 py-3 ${
     isActive
       ? "bp-line-text underline underline-offset-[6px] decoration-2"
       : "bp-ink no-underline hover:underline hover:underline-offset-[6px]"
   }`;
 
 const mobileLink = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center justify-between min-h-[56px] border-b-[1.5px] border-dashed border-border bp-mono text-lg font-medium uppercase no-underline ${
+  `bp-hover-row flex items-center justify-between min-h-[56px] px-2 border-b-[1.5px] border-dashed border-border bp-mono text-lg font-medium uppercase no-underline ${
     isActive ? "bp-line-text" : "bp-ink"
   }`;
 
@@ -45,7 +45,7 @@ const Header = () => {
       onClick={toggle}
       aria-label="Dark mode"
       aria-pressed={isDark}
-      className="flex h-11 w-11 items-center justify-center border-2 border-border bp-line-text"
+      className="bp-hover-fill flex h-11 w-11 items-center justify-center border-2 border-border bp-line-text"
       style={{ background: "var(--bp-bg)" }}
     >
       {isDark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
@@ -62,7 +62,7 @@ const Header = () => {
       </a>
       <div className="bp-container">
         <div className="flex items-center justify-between gap-4 border-b-[1.5px] border-dashed border-border py-3 md:py-6">
-          <Link to="/" className="bp-mono bp-ink py-3 text-sm font-medium no-underline md:text-base">
+          <Link to="/" className="bp-hover-link bp-mono bp-ink py-3 text-sm font-medium no-underline md:text-base">
             BRUCE NG <span className="bp-line-text">/</span> <span className="hidden sm:inline">THE </span>BUILDER
           </Link>
 
@@ -73,7 +73,7 @@ const Header = () => {
                   {item.label}
                 </NavLink>
               ))}
-              <a href="#contact" className="bp-mono bp-line-text px-2 py-3 text-[13px] font-medium uppercase tracking-[0.08em] no-underline hover:underline hover:underline-offset-[6px]">
+              <a href="#contact" className="bp-hover-fill bp-mono bp-line-text px-2 py-3 text-[13px] font-medium uppercase tracking-[0.08em] no-underline hover:underline hover:underline-offset-[6px]">
                 Contact
               </a>
             </nav>
@@ -89,7 +89,7 @@ const Header = () => {
               aria-label="Menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
-              className="flex h-11 w-11 items-center justify-center border-2 border-border"
+              className="bp-hover-fill flex h-11 w-11 items-center justify-center border-2 border-border"
               style={{
                 background: menuOpen ? "var(--bp-line)" : "var(--bp-bg)",
                 color: menuOpen ? "var(--bp-on-line)" : "var(--bp-line)",

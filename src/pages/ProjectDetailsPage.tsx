@@ -55,7 +55,7 @@ const ProjectDetailsPage = () => {
       <nav aria-label="Breadcrumb" className="bp-mono pt-6 text-[13px] md:pt-8">
         <ol className="bp-muted m-0 flex list-none items-center gap-2 p-0">
           <li>
-            <Link to={back.to} className="bp-line-text inline-block py-3 underline underline-offset-4">
+            <Link to={back.to} className="bp-hover-link bp-line-text inline-block py-3 underline underline-offset-4">
               {back.label}
             </Link>
           </li>
@@ -64,7 +64,7 @@ const ProjectDetailsPage = () => {
         </ol>
       </nav>
 
-      <section className="grid gap-4 pb-8 pt-2 md:grid-cols-12 md:items-end md:gap-6 md:pb-10 md:pt-4">
+      <section className="bp-panel mb-6 mt-2 grid gap-4 p-5 md:grid-cols-12 md:items-end md:gap-6 md:p-8">
         <div className="flex flex-col gap-4 md:col-span-8">
           <span className="bp-label">Part {part} · {projectTypeLabel[project.type]}</span>
           <h1 className="m-0 text-[44px] font-bold leading-none tracking-[-0.02em] md:text-[64px]">{project.title}</h1>
@@ -117,7 +117,7 @@ const ProjectDetailsPage = () => {
                   />
                   <span className="absolute inset-0 flex items-center justify-center">
                     <span
-                      className="flex h-16 w-16 items-center justify-center border-2 border-border transition-transform group-hover:scale-105"
+                      className="flex h-16 w-16 items-center justify-center border-2 border-border group-hover:![background:var(--bp-bg)] group-hover:![color:var(--bp-line)]"
                       style={{ background: "var(--bp-line)", color: "var(--bp-on-line)" }}
                     >
                       <Play size={28} aria-hidden="true" />
@@ -135,8 +135,8 @@ const ProjectDetailsPage = () => {
         </div>
       )}
 
-      <section className="mt-12 grid gap-8 md:mt-14 md:grid-cols-12 md:gap-6">
-        <div className="flex flex-col gap-3.5 md:col-span-7">
+      <section className="mt-6 grid gap-6 md:grid-cols-12 md:gap-6">
+        <div className="bp-panel flex flex-col gap-3.5 p-5 md:col-span-7 md:p-8">
           <span className="bp-label">01 — Overview</span>
           <h2 className="m-0 text-[28px] font-bold md:text-[32px]">Project overview</h2>
           <p className="m-0 text-base leading-[1.7] md:text-[17px]">{project.details}</p>
@@ -147,7 +147,7 @@ const ProjectDetailsPage = () => {
             </>
           )}
         </div>
-        <aside aria-labelledby="features-title" className="bp-panel self-start p-5 md:col-span-4 md:col-start-9 md:p-6">
+        <aside aria-labelledby="features-title" className="bp-panel self-start p-5 md:col-span-5 md:p-6">
           <h2 id="features-title" className="bp-label m-0 font-normal">02 — Key features</h2>
           <ul className="m-0 mt-3 list-none p-0">
             {features.map((tag, i) => (
@@ -160,7 +160,7 @@ const ProjectDetailsPage = () => {
         </aside>
       </section>
 
-      <section aria-labelledby="stack-title" className="mt-12 flex flex-col gap-3.5 md:mt-14">
+      <section aria-labelledby="stack-title" className="bp-panel mt-6 flex flex-col gap-3.5 p-5 md:p-8">
         <span className="bp-label">03 — Bill of materials</span>
         <h2 id="stack-title" className="m-0 text-[28px] font-bold md:text-[32px]">Technology stack</h2>
         <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -171,7 +171,7 @@ const ProjectDetailsPage = () => {
       </section>
 
       {project.journey.length > 0 && (
-        <section aria-labelledby="journey-title" className="mt-12 flex flex-col gap-3.5 md:mt-14">
+        <section aria-labelledby="journey-title" className="bp-panel mt-6 flex flex-col gap-3.5 p-5 md:p-8">
           <span className="bp-label">04 — Build log</span>
           <h2 id="journey-title" className="m-0 mb-3 text-[28px] font-bold md:text-[32px]">Development journey</h2>
           <ol className="m-0 ml-5 list-none border-l-2 border-dashed border-border p-0 md:ml-[22px]">
@@ -187,7 +187,7 @@ const ProjectDetailsPage = () => {
                 <div className="flex flex-col gap-1.5 pt-1.5 md:pt-2">
                   <h3 className="m-0 text-lg font-bold leading-snug md:text-xl">
                     {step.url ? (
-                      <a href={step.url} target="_blank" rel="noreferrer" className="bp-line-text underline underline-offset-4">
+                      <a href={step.url} target="_blank" rel="noreferrer" className="bp-hover-link bp-line-text underline underline-offset-4">
                         {step.title}
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>

@@ -34,7 +34,7 @@ const AccessibilityDemo = () => {
           <ol className="m-0 mt-2 list-none p-0">
             {sections.map((s, i) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="bp-mono bp-line-text inline-block py-2.5 text-sm underline underline-offset-4">
+                <a href={`#${s.id}`} className="bp-hover-link bp-mono bp-line-text inline-block py-2.5 text-sm underline underline-offset-4">
                   {String(i + 1).padStart(2, "0")} {s.label}
                 </a>
               </li>

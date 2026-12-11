@@ -70,7 +70,7 @@ const ProjectsSection = () => {
                 onClick={() => go(k)}
                 aria-label={`Show project ${k + 1}: ${p.title}`}
                 aria-current={k === index ? "true" : undefined}
-                className="flex h-11 w-9 items-center justify-center md:w-11"
+                className="bp-hover-dot flex h-11 w-9 items-center justify-center md:w-11"
               >
                 <span
                   className="block h-2 border-2 border-border transition-all"
@@ -83,10 +83,10 @@ const ProjectsSection = () => {
             </span>
           </div>
           <div className="flex gap-2">
-            <button type="button" onClick={() => go(index - 1)} aria-label="Previous project" className="flex h-12 w-12 items-center justify-center border-2 border-border bp-line-text" style={{ background: "var(--bp-bg)" }}>
+            <button type="button" onClick={() => go(index - 1)} aria-label="Previous project" className="bp-hover-fill flex h-12 w-12 items-center justify-center border-2 border-border bp-line-text" style={{ background: "var(--bp-bg)" }}>
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="Next project" className="flex h-12 w-12 items-center justify-center border-2 border-border" style={{ background: "var(--bp-line)", color: "var(--bp-on-line)" }}>
+            <button type="button" onClick={() => go(index + 1)} aria-label="Next project" className="bp-hover-invert flex h-12 w-12 items-center justify-center border-2 border-border" style={{ background: "var(--bp-line)", color: "var(--bp-on-line)" }}>
               <ChevronRight size={20} aria-hidden="true" />
             </button>
           </div>
