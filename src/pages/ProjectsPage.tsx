@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState, useRef } from "react";
-import { motion } from "framer-motion";
-import { ExternalLink, ArrowRight, X, ChevronDown, Globe } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { projects } from "../data/projects";
-import { useTheme } from "../context/useTheme";
-import Footer from "../components/Footer";
-import Header from "../components/Header";
+import { ChevronDown, Search } from "lucide-react";
+import Layout from "../components/Layout";
+import ProjectThumbnail from "../components/ProjectThumbnail";
+import { projects, projectPart, projectTypeLabel, type Project } from "../data/projects";
 
-const projectTypes = [
-  { value: "all", label: "All Types" },
+const PAGE_SIZE = 5;
+
+const types: { value: "all" | Project["type"]; label: string }[] = [
+  { value: "all", label: "All" },
   { value: "mobile", label: "Mobile" },
   { value: "web", label: "Web" },
   { value: "ai", label: "AI" },
@@ -16,380 +16,185 @@ const projectTypes = [
 ];
 
 const ProjectsPage = () => {
-  useTheme();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [selectedType, setSelectedType] = useState("all");
-  const [tagsDropdownOpen, setTagsDropdownOpen] = useState(false);
-  const [typeDropdownOpen, setTypeDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const typeDropdownRef = useRef<HTMLDivElement>(null);
+  const [query, setQuery] = useState("");
+  const [type, setType] = useState<(typeof types)[number]["value"]>("all");
+  const [shown, setShown] = useState(PAGE_SIZE);
+  const focusTarget = useRef<number | null>(null);
+  const sentinel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = "Projects | Bruce's Portfolio";
+    document.title = "Projects | Bruce Nguyen";
     window.scrollTo(0, 0);
   }, []);
 
-  // Close dropdown when clicking outside
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return projects.filter((p) => {
+      const matchesType = type === "all" || p.type === type;
+      const matchesQuery =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q));
+      return matchesType && matchesQuery;
+    });
+  }, [query, type]);
+
+  const visible = filtered.slice(0, shown);
+  const remaining = filtered.length - visible.length;
+
+  // After "Load more", move keyboard focus to the first newly shown project.
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setTagsDropdownOpen(false);
-      }
-      if (
-        typeDropdownRef.current &&
-        !typeDropdownRef.current.contains(event.target as Node)
-      ) {
-        setTypeDropdownOpen(false);
-      }
-    };
+    if (focusTarget.current === null) return;
+    document.querySelector<HTMLAnchorElement>(`[data-project-index="${focusTarget.current}"]`)?.focus();
+    focusTarget.current = null;
+  }, [shown]);
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  const loadMore = () => {
+    focusTarget.current = shown;
+    setShown((s) => s + PAGE_SIZE);
+  };
 
-  // Get all unique tags for filtering
-  const allTags = useMemo(() => {
-    const tagsSet = new Set<string>();
-    projects.forEach((project) => {
-      project.tags.forEach((tag) => tagsSet.add(tag));
-    });
-    return Array.from(tagsSet).sort();
-  }, []);
+  // Any new search or filter starts again from the first five.
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    setShown(PAGE_SIZE);
+  };
+  const changeType = (value: (typeof types)[number]["value"]) => {
+    setType(value);
+    setShown(PAGE_SIZE);
+  };
 
-  // Filter projects based on search, type, and selected tags
-  const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
-      const searchLower = searchQuery.toLowerCase();
-      const matchesSearch =
-        project.title.toLowerCase().includes(searchLower) ||
-        project.description.toLowerCase().includes(searchLower) ||
-        project.tags.some((tag) => tag.toLowerCase().includes(searchLower));
-
-      const matchesTags =
-        selectedTags.length === 0 ||
-        selectedTags.some((tag) => project.tags.includes(tag));
-
-      const matchesType =
-        selectedType === "all" || project.type === selectedType;
-
-      return matchesSearch && matchesTags && matchesType;
-    });
-  }, [searchQuery, selectedTags, selectedType]);
-
-  const toggleTag = (tag: string) => {
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+  // On phones the next batch also loads as the visitor scrolls near the end of the list.
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || remaining <= 0 || !window.matchMedia("(max-width: 767px)").matches) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setShown((s) => s + PAGE_SIZE);
+      },
+      { rootMargin: "200px" },
     );
-  };
-
-  const clearFilters = () => {
-    setSearchQuery("");
-    setSelectedTags([]);
-    setSelectedType("all");
-  };
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [remaining]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
-      <Header />
+    <Layout>
+      <section aria-labelledby="projects-title" className="flex flex-col gap-4 pb-8 pt-8 md:pt-12">
+        <span className="bp-label">Sheet 02 — Index of works</span>
+        <h1 id="projects-title" className="m-0 text-[38px] font-bold leading-[1.06] tracking-[-0.01em] md:text-[56px]">
+          Projects &amp; works
+        </h1>
+        <p className="bp-muted m-0 max-w-[620px] text-base leading-relaxed md:text-[17px]">
+          Every part, from the first spec to the last passing test. Search or filter by type to narrow the sheet.
+        </p>
 
-      <main className="flex-1 flex flex-col">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-primary/5 to-background border-b-[3px] border-border">
-        <div className="w-full px-6 py-12 md:py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-4xl mx-auto"
-          >
-            <h1 className="font-heading text-5xl md:text-6xl font-bold mb-4 mt-20">
-              All <span className="text-secondary">Projects & Works</span>
-            </h1>
-            <p className="text-muted-foreground text-lg">
-              Explore my complete portfolio of projects spanning mobile apps,
-              design tools, testing frameworks, and financial solutions.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="flex-1 w-full px-6 py-12">
-        <div className="max-w-6xl mx-auto">
-          {/* Search and Filters */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mb-12"
-          >
-            {/* Search Bar */}
-            <div className="mb-8">
+        <div className="mt-2 flex flex-col gap-3 md:flex-row md:items-end md:gap-6">
+          <label className="flex w-full flex-col gap-1.5 text-sm font-medium md:max-w-sm">
+            Search projects
+            <span className="relative">
+              <Search size={18} aria-hidden="true" className="bp-muted absolute left-3 top-1/2 -translate-y-1/2" />
               <input
-                type="text"
-                placeholder="Search by project name, description, or technology..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-6 py-3 border-[3px] border-border rounded-lg bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary focus:shadow-[2px_2px_0px_0px_rgba(var(--primary-rgb),0.3)]"
+                type="search"
+                value={query}
+                onChange={(e) => changeQuery(e.target.value)}
+                placeholder="Name, description or technology"
+                className="bp-ink h-12 w-full border-2 border-border pl-10 pr-3 text-[15px] placeholder:text-[color:var(--bp-muted)]"
+                style={{ background: "var(--bp-bg)" }}
               />
-            </div>
-
-            {/* Filters Row */}
-            <div className="grid md:grid-cols-2 gap-4 mb-8">
-              {/* Type Filter */}
-              <div>
-                <label className="text-sm font-heading font-bold mb-2 block">
-                  Filter by Type
-                </label>
-                <div className="relative" ref={typeDropdownRef}>
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    aria-expanded={typeDropdownOpen}
-                    aria-haspopup="listbox"
-                    aria-controls="type-dropdown"
-                    onClick={() => setTypeDropdownOpen(!typeDropdownOpen)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setTypeDropdownOpen(!typeDropdownOpen);
-                      }
-                    }}
-                    className="w-full px-4 py-2 border-[2px] border-border rounded-lg bg-background text-foreground text-left flex items-center justify-between focus:outline-none focus:border-primary cursor-pointer"
-                  >
-                    <span className="text-sm">
-                      {projectTypes.find(type => type.value === selectedType)?.label}
-                    </span>
-                    <ChevronDown
-                      size={16}
-                      className={`transition-transform duration-200 ${
-                        typeDropdownOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </div>
-
-                  {typeDropdownOpen && (
-                    <div
-                      id="type-dropdown"
-                      role="listbox"
-                      className="absolute top-full left-0 right-0 mt-1 bg-background border-[2px] border-border rounded-lg shadow-lg z-10 max-h-64 overflow-y-auto"
-                    >
-                      {projectTypes.map((type) => (
-                        <div
-                          key={type.value}
-                          role="option"
-                          aria-selected={selectedType === type.value}
-                          onClick={() => {
-                            setSelectedType(type.value);
-                            setTypeDropdownOpen(false);
-                          }}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              setSelectedType(type.value);
-                              setTypeDropdownOpen(false);
-                            }
-                          }}
-                          tabIndex={0}
-                          className="px-4 py-2 hover:bg-muted cursor-pointer border-b border-border last:border-b-0 text-sm"
-                        >
-                          {type.label}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Tags Filter */}
-              <div>
-                <label className="text-sm font-heading font-bold mb-2 block">
-                  Filter by Tags
-                </label>
-                <div className="relative" ref={dropdownRef}>
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    aria-expanded={tagsDropdownOpen}
-                    aria-haspopup="listbox"
-                    aria-controls="tags-dropdown"
-                    onClick={() => setTagsDropdownOpen(!tagsDropdownOpen)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setTagsDropdownOpen(!tagsDropdownOpen);
-                      }
-                    }}
-                    className="w-full px-4 py-2 border-[2px] border-border rounded-lg bg-background text-foreground text-left flex items-center justify-between focus:outline-none focus:border-primary cursor-pointer"
-                  >
-                    <span className="text-sm">
-                      {selectedTags.length === 0
-                        ? "All Tags"
-                        : `${selectedTags.length} selected`}
-                    </span>
-                    <ChevronDown
-                      size={16}
-                      className={`transition-transform duration-200 ${
-                        tagsDropdownOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </div>
-
-                  {tagsDropdownOpen && (
-                    <div
-                      id="tags-dropdown"
-                      role="listbox"
-                      aria-multiselectable="true"
-                      className="absolute top-full left-0 right-0 mt-1 bg-background border-[2px] border-border rounded-lg shadow-lg z-10 max-h-64 overflow-y-auto"
-                    >
-                      {allTags.map((tag) => (
-                        <label
-                          key={tag}
-                          role="option"
-                          aria-selected={selectedTags.includes(tag)}
-                          className="flex items-center gap-2 px-4 py-2 hover:bg-muted cursor-pointer border-b border-border last:border-b-0"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={selectedTags.includes(tag)}
-                            onChange={() => toggleTag(tag)}
-                            className="cursor-pointer"
-                          />
-                          <span className="text-sm">{tag}</span>
-                        </label>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Results Count and Clear Button */}
-            <div className="flex items-center justify-between">
-              <div className="text-sm text-muted-foreground">
-                Showing {filteredProjects.length} of {projects.length} projects
-                {searchQuery && ` matching "${searchQuery}"`}
-                {selectedTags.length > 0 && ` with selected tags`}
-                {selectedType !== "all" && ` of type "${selectedType}"`}
-              </div>
-              {(selectedTags.length > 0 ||
-                selectedType !== "all" ||
-                searchQuery) && (
+            </span>
+          </label>
+          <div role="group" aria-label="Filter projects by type" className="flex flex-wrap gap-2">
+            {types.map((t) => {
+              const active = t.value === type;
+              return (
                 <button
-                  onClick={clearFilters}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors underline"
+                  key={t.value}
+                  type="button"
+                  onClick={() => changeType(t.value)}
+                  aria-pressed={active}
+                  className="bp-mono min-h-[44px] border-2 border-border px-4 text-[13px] font-medium uppercase tracking-[0.06em]"
+                  style={{
+                    background: active ? "var(--bp-line)" : "var(--bp-bg)",
+                    color: active ? "var(--bp-on-line)" : "var(--bp-line)",
+                  }}
                 >
-                  Clear all
+                  {t.label}
                 </button>
-              )}
-            </div>
-          </motion.div>
-
-          {/* Projects Grid */}
-          {filteredProjects.length > 0 ? (
-            <div className="grid md:grid-cols-2 gap-6">
-              {filteredProjects.map((project, idx) => (
-                <motion.article
-                  key={project.slug}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  className="brutal-card group h-full flex flex-col"
-                >
-                  <div className={`${project.color} h-40 border-b-[3px] border-border -m-6 mb-6 flex items-center justify-center`}>
-                    <div
-                      className={`w-16 h-16 ${project.accent} border-[3px] border-border rotate-12 group-hover:rotate-45 transition-transform duration-300`}
-                    />
-                  </div>
-
-                  <h2 className="font-heading text-xl font-bold mb-2">
-                    <Link to={`/project/${project.slug}`} state={{ referrer: "projects" }} className="hover:text-primary hover:underline underline-offset-4 transition-colors">
-                      {project.title}
-                    </Link>
-                  </h2>
-                  <p className="text-muted-foreground text-sm mb-6 flex-1">
-                    {project.description}
-                  </p>
-
-                  <div className="flex gap-3 mb-6">
-                    <Link
-                      to={`/project/${project.slug}`}
-                      state={{ referrer: "projects" }}
-                      className="brutal-btn flex-1 text-xs border-[2px] px-3 py-1.5 bg-background text-foreground flex items-center justify-center gap-1.5 hover:bg-primary hover:text-primary-foreground transition-colors"
-                    >
-                      <ArrowRight size={12} /> Learn More<span className="sr-only"> about {project.title}</span>
-                    </Link>
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="brutal-btn flex-1 text-xs border-[2px] px-3 py-1.5 bg-background text-foreground flex items-center justify-center gap-1.5 hover:bg-secondary hover:text-secondary-foreground transition-colors"
-                    >
-                      <ExternalLink size={12} />
-                      {project.repoUrl.includes("github.com") ? "View Repo" : "View the project"}
-                    </a>
-                  </div>
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="brutal-btn w-full text-xs border-[2px] px-3 py-1.5 bg-primary text-primary-foreground flex items-center justify-center gap-1.5 -mt-3 mb-6"
-                    >
-                      <Globe size={12} /> {project.liveLabel ?? "Live Demo"}
-                    </a>
-                  )}
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <button
-                        key={tag}
-                        onClick={() => toggleTag(tag)}
-                        className={`tag-badge text-xs bg-muted text-foreground hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer ${
-                          selectedTags.includes(tag)
-                            ? "bg-primary text-primary-foreground"
-                            : ""
-                        }`}
-                      >
-                        {tag}
-                      </button>
-                    ))}
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="brutal-card text-center py-16"
-            >
-              <h2 className="font-heading text-2xl font-bold mb-4">
-                No projects found
-              </h2>
-              <p className="text-muted-foreground mb-6">
-                Try adjusting your search or filters to find what you're looking
-                for.
-              </p>
-              <button
-                onClick={clearFilters}
-                className="brutal-btn text-sm border-[2px] px-6 py-2 inline-flex items-center gap-2 bg-background text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
-              >
-                <X size={14} /> Clear Filters
-              </button>
-            </motion.div>
-          )}
+              );
+            })}
+          </div>
         </div>
-      </section>
-      </main>
 
-      <Footer />
-    </div>
+        <p aria-live="polite" className="bp-mono bp-muted m-0 text-[13px]">
+          Showing {visible.length} of {filtered.length} {filtered.length === 1 ? "project" : "projects"}
+        </p>
+      </section>
+
+      {filtered.length === 0 ? (
+        <p className="bp-mono bp-muted border-2 border-dashed border-border p-8 text-center text-sm" style={{ background: "var(--bp-bg)" }}>
+          No projects match this search or type yet.
+        </p>
+      ) : (
+        <ol aria-label="Project list" className="m-0 flex list-none flex-col gap-6 p-0">
+          {visible.map((project, i) => {
+            const part = projectPart(project.slug);
+            const flip = i % 2 === 1;
+            return (
+              <li key={project.slug} className={`bp-panel flex flex-col-reverse ${flip ? "md:flex-row-reverse" : "md:flex-row"}`}>
+                <div className="flex flex-1 flex-col justify-center gap-3.5 p-5 md:min-h-[380px] md:p-11">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <span className="bp-label">Part {part} · {projectTypeLabel[project.type]}</span>
+                    {project.featured && <span className="bp-label">★ Featured</span>}
+                  </div>
+                  <h2 className="m-0 text-2xl font-bold leading-tight md:text-4xl md:tracking-[-0.01em]">{project.title}</h2>
+                  <p className="bp-muted m-0 max-w-[480px] text-[15px] leading-relaxed md:text-[17px]">{project.description}</p>
+                  <ul aria-label="Tags" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                    {project.tags.slice(0, 4).map((tag) => (
+                      <li key={tag} className="bp-chip">{tag}</li>
+                    ))}
+                  </ul>
+                  <Link
+                    data-project-index={i}
+                    to={`/project/${project.slug}`}
+                    state={{ referrer: "projects" }}
+                    className="bp-btn-secondary mt-2 self-start"
+                  >
+                    Read the build notes <span aria-hidden="true">→</span>
+                    <span className="sr-only"> about {project.title}</span>
+                  </Link>
+                </div>
+                <div
+                  className={`bp-soft relative flex-1 border-b-2 border-border p-4 md:border-b-0 md:p-5 ${
+                    flip ? "md:border-r-2" : "md:border-l-2"
+                  } flex items-center`}
+                >
+                  <ProjectThumbnail project={project} part={part} decorative className="w-full" />
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+
+      <div ref={sentinel} aria-hidden="true" />
+
+      {remaining > 0 ? (
+        <div className="flex flex-col items-center gap-3 pt-8">
+          <span className="bp-mono bp-muted text-[13px]">
+            {remaining} more {remaining === 1 ? "project" : "projects"}
+          </span>
+          <button type="button" onClick={loadMore} className="bp-btn-primary w-full md:w-auto md:px-8">
+            Load more projects <ChevronDown size={18} aria-hidden="true" />
+          </button>
+        </div>
+      ) : (
+        filtered.length > PAGE_SIZE && (
+          <p className="bp-mono bp-muted m-0 pt-8 text-center text-[13px]">— End of sheet —</p>
+        )
+      )}
+    </Layout>
   );
 };
 

@@ -1,18 +1,16 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import Header from "../components/Header";
+import Layout from "../components/Layout";
 import HeroSection from "../components/HeroSection";
-import SkillsSection from "../components/SkillsSection";
 import ProjectsSection from "../components/ProjectsSection";
 import CertificatesSection from "../components/CertificatesSection";
 import TestimonialsSection from "../components/TestimonialsSection";
-import Footer from "../components/Footer";
 
 const Index = () => {
   const location = useLocation();
 
   useEffect(() => {
-    document.title = "Bruce's Portfolio";
+    document.title = "Bruce Nguyen — The Builder";
   }, []);
 
   useEffect(() => {
@@ -20,32 +18,20 @@ const Index = () => {
       window.scrollTo(0, 0);
       return;
     }
-
-    const scrollToHash = () => {
-      const target = document.querySelector(location.hash);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    };
-
-    const motionDelay = 550;
-    const timer = window.setTimeout(scrollToHash, motionDelay);
-
+    // Wait for the entrance animation before scrolling to an anchor like /#projects.
+    const timer = window.setTimeout(() => {
+      document.querySelector(location.hash)?.scrollIntoView({ block: "start" });
+    }, 300);
     return () => window.clearTimeout(timer);
   }, [location.hash]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Header />
-      <main className="pt-8">
-        <HeroSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <CertificatesSection />
-        <TestimonialsSection />
-      </main>
-      <Footer />
-    </div>
+    <Layout>
+      <HeroSection />
+      <ProjectsSection />
+      <CertificatesSection />
+      <TestimonialsSection />
+    </Layout>
   );
 };
 

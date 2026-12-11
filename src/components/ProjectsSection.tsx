@@ -1,83 +1,96 @@
-import { motion } from "framer-motion";
-import { ExternalLink, ArrowRight, Globe } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { projects } from "../data/projects";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { projects, projectPart, projectTypeLabel } from "../data/projects";
+import ProjectThumbnail from "./ProjectThumbnail";
+import SectionHeading from "./SectionHeading";
 
+/**
+ * "Selected work" on the home page: featured projects, one slide at a time.
+ * No autoplay, so nothing moves unless the visitor asks (WCAG 2.2.2).
+ */
 const ProjectsSection = () => {
-  return (
-    <section className="section-container" id="projects">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-      >
-        <h2 className="font-heading text-4xl md:text-5xl font-bold mb-4">
-          Featured <span className="text-secondary">Projects</span>
-        </h2>
-        <p className="text-muted-foreground text-lg mb-12 max-w-lg">
-          Five real-world repositories showcasing secure mobile apps, accessibility tooling, E2E testing, intelligent finance workflows, and multiplayer party games.
-        </p>
-      </motion.div>
+  const featured = projects.filter((p) => p.featured);
+  const [index, setIndex] = useState(0);
+  const count = featured.length;
+  if (count === 0) return null;
 
-      <div className="grid md:grid-cols-2 gap-6">
-        {projects
-          .filter((project) => project.featured)
-          .map((project, idx) => (
-          <motion.article
-            key={project.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: idx * 0.1 }}
-            className="brutal-card group"
+  const current = featured[index];
+  const go = (k: number) => setIndex((k + count) % count);
+
+  return (
+    <section id="projects" aria-labelledby="selected-work">
+      <SectionHeading
+        id="selected-work"
+        label="Sheet 02 — Featured parts"
+        title="Selected work"
+        action={
+          <Link to="/projects" className="bp-link">
+            All projects<span aria-hidden="true"> →</span>
+          </Link>
+        }
+      />
+
+      <div aria-roledescription="carousel" aria-label="Selected work" className="bp-panel">
+        <div aria-live="polite" className="p-4 md:p-7">
+          <div
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${count}`}
+            className="grid gap-5 md:grid-cols-12 md:gap-8"
           >
-            <div className={`${project.color} h-40 border-b-[3px] border-border -m-6 mb-6 flex items-center justify-center`}>
-              <div className={`w-16 h-16 ${project.accent} border-[3px] border-border rotate-12 group-hover:rotate-45 transition-transform duration-300`} />
+            <div className="md:col-span-7">
+              <ProjectThumbnail project={current} part={projectPart(current.slug)} decorative />
             </div>
-            <h3 className="font-heading text-xl font-bold mb-2">
-              <Link to={`/project/${project.slug}`} state={{ referrer: "home" }} className="hover:text-primary hover:underline underline-offset-4 transition-colors">
-                {project.title}
+            <div className="flex flex-col justify-center gap-3.5 md:col-span-5">
+              <span className="bp-label">
+                Part {projectPart(current.slug)} · {projectTypeLabel[current.type]}
+              </span>
+              <h3 className="m-0 text-2xl font-bold leading-tight md:text-[32px]">{current.title}</h3>
+              <p className="bp-muted m-0 text-[15px] leading-relaxed md:text-[17px]">{current.description}</p>
+              <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags">
+                {current.tags.slice(0, 3).map((tag) => (
+                  <li key={tag} className="bp-chip">{tag}</li>
+                ))}
+              </ul>
+              <Link to={`/project/${current.slug}`} state={{ referrer: "home" }} className="bp-link self-start">
+                Read the build notes<span aria-hidden="true"> →</span>
+                <span className="sr-only"> about {current.title}</span>
               </Link>
-            </h3>
-            <p className="text-muted-foreground text-sm mb-6">{project.description}</p>
-            <div className="flex gap-3 mb-6">
-              <Link
-                to={`/project/${project.slug}`}
-                state={{ referrer: "home" }}
-                className="brutal-btn flex-1 text-xs border-[2px] px-3 py-1.5 bg-background text-foreground flex items-center justify-center gap-1.5"
-              >
-                <ArrowRight size={12} /> Learn More<span className="sr-only"> about {project.title}</span>
-              </Link>
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="brutal-btn flex-1 text-xs border-[2px] px-3 py-1.5 bg-background text-foreground flex items-center justify-center gap-1.5"
-              >
-                <ExternalLink size={12} />
-                {project.repoUrl.includes("github.com") ? "View Repo" : "View the project"}
-              </a>
             </div>
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="brutal-btn w-full text-xs border-[2px] px-3 py-1.5 bg-primary text-primary-foreground flex items-center justify-center gap-1.5 -mt-3 mb-6"
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between border-t-2 border-border px-3 py-2 md:px-7 md:py-3">
+          <div className="flex items-center">
+            {featured.map((p, k) => (
+              <button
+                key={p.slug}
+                type="button"
+                onClick={() => go(k)}
+                aria-label={`Show project ${k + 1}: ${p.title}`}
+                aria-current={k === index ? "true" : undefined}
+                className="flex h-11 w-9 items-center justify-center md:w-11"
               >
-                <Globe size={12} /> {project.liveLabel ?? "Live Demo"}
-              </a>
-            )}
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span key={tag} className="tag-badge bg-muted text-foreground">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </motion.article>
-        ))}
+                <span
+                  className="block h-2 border-2 border-border transition-all"
+                  style={{ width: k === index ? 26 : 8, background: k === index ? "var(--bp-line)" : "transparent" }}
+                />
+              </button>
+            ))}
+            <span className="bp-mono bp-muted ml-3 hidden text-[13px] sm:inline" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+            </span>
+          </div>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => go(index - 1)} aria-label="Previous project" className="flex h-12 w-12 items-center justify-center border-2 border-border bp-line-text" style={{ background: "var(--bp-bg)" }}>
+              <ChevronLeft size={20} aria-hidden="true" />
+            </button>
+            <button type="button" onClick={() => go(index + 1)} aria-label="Next project" className="flex h-12 w-12 items-center justify-center border-2 border-border" style={{ background: "var(--bp-line)", color: "var(--bp-on-line)" }}>
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

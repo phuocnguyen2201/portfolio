@@ -2,96 +2,80 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Blueprint Lines theme.
+ * Blue lines on white (light) or deep navy (dark). Every text and border colour
+ * below meets WCAG 2.2 AA against its background:
+ *   light: line #1D4ED8 on #FFFFFF 6.7:1, muted #3B4A66 8.9:1, ink #0B1F44 16.2:1
+ *   dark:  line #60A5FA on #0B1220 7.4:1, muted #A9BBD8 9.6:1, ink #E6EEFF 16.1:1
+ */
 @layer base {
   :root {
-    --font-heading: 'Space Grotesk', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
+    --font-heading: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --background: 50 14% 95%;
-    --foreground: 0 0% 13%;
+    --bp-bg: #FFFFFF;
+    --bp-ink: #0B1F44;
+    --bp-muted: #3B4A66;
+    --bp-line: #1D4ED8;
+    --bp-on-line: #FFFFFF;
+    --bp-soft: rgba(29, 78, 216, 0.07);
+    --bp-grid-minor: rgba(29, 78, 216, 0.08);
+    --bp-grid-major: rgba(29, 78, 216, 0.18);
 
-    --card: 50 20% 97%;
-    --card-foreground: 0 0% 13%;
-
-    --popover: 50 20% 97%;
-    --popover-foreground: 0 0% 13%;
-
-    --primary: 13 76% 61%;
-    --primary-foreground: 0 0% 13%;
-
-    --secondary: 171 58% 39%;
+    /* Tokens the existing utility classes (bg-background, text-primary, …) read. */
+    --background: 0 0% 100%;
+    --foreground: 219 72% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 219 72% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 219 72% 16%;
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 224 76% 48%;
     --secondary-foreground: 0 0% 100%;
-
-    --muted: 50 10% 90%;
-    --muted-foreground: 0 0% 40%;
-
-    --accent: 45 93% 58%;
-    --accent-foreground: 0 0% 13%;
-
-    --destructive: 0 84% 60%;
+    --muted: 222 60% 96%;
+    --muted-foreground: 221 27% 32%;
+    --accent: 222 70% 93%;
+    --accent-foreground: 219 72% 16%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 0 0% 13%;
-    --input: 0 0% 13%;
-    --ring: 13 76% 61%;
-
+    --border: 224 76% 48%;
+    --input: 224 76% 48%;
+    --ring: 224 76% 48%;
     --radius: 0px;
-
-    --shadow-brutal: 4px 4px 0px hsl(0 0% 13%);
-    --shadow-brutal-lg: 6px 6px 0px hsl(0 0% 13%);
-    --shadow-brutal-hover: 2px 2px 0px hsl(0 0% 13%);
-
-    --sidebar-background: 50 14% 95%;
-    --sidebar-foreground: 0 0% 13%;
-    --sidebar-primary: 13 76% 61%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 171 58% 39%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 0 0% 13%;
-    --sidebar-ring: 13 76% 61%;
   }
 
   .dark {
-    --background: 0 0% 10%;
-    --foreground: 50 14% 95%;
+    --bp-bg: #0B1220;
+    --bp-ink: #E6EEFF;
+    --bp-muted: #A9BBD8;
+    --bp-line: #60A5FA;
+    --bp-on-line: #0B1220;
+    --bp-soft: rgba(96, 165, 250, 0.12);
+    --bp-grid-minor: rgba(96, 165, 250, 0.10);
+    --bp-grid-major: rgba(96, 165, 250, 0.22);
 
-    --card: 0 0% 14%;
-    --card-foreground: 50 14% 95%;
-
-    --popover: 0 0% 14%;
-    --popover-foreground: 50 14% 95%;
-
-    --primary: 13 76% 61%;
-    --primary-foreground: 0 0% 13%;
-
-    --secondary: 171 58% 45%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 0 0% 18%;
-    --muted-foreground: 50 10% 65%;
-
-    --accent: 45 93% 58%;
-    --accent-foreground: 0 0% 13%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 50 14% 85%;
-    --input: 50 14% 85%;
-    --ring: 13 76% 61%;
-
-    --shadow-brutal: 4px 4px 0px hsl(50 14% 85%);
-    --shadow-brutal-lg: 6px 6px 0px hsl(50 14% 85%);
-    --shadow-brutal-hover: 2px 2px 0px hsl(50 14% 85%);
-
-    --sidebar-background: 0 0% 10%;
-    --sidebar-foreground: 50 14% 95%;
-    --sidebar-primary: 13 76% 61%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 171 58% 45%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 50 14% 85%;
-    --sidebar-ring: 13 76% 61%;
+    --background: 221 49% 8%;
+    --foreground: 222 100% 95%;
+    --card: 221 49% 8%;
+    --card-foreground: 222 100% 95%;
+    --popover: 221 49% 8%;
+    --popover-foreground: 222 100% 95%;
+    --primary: 213 94% 68%;
+    --primary-foreground: 221 49% 8%;
+    --secondary: 213 94% 68%;
+    --secondary-foreground: 221 49% 8%;
+    --muted: 220 44% 13%;
+    --muted-foreground: 217 37% 76%;
+    --accent: 219 46% 17%;
+    --accent-foreground: 222 100% 95%;
+    --destructive: 0 84% 71%;
+    --destructive-foreground: 221 49% 8%;
+    --border: 213 94% 68%;
+    --input: 213 94% 68%;
+    --ring: 213 94% 68%;
   }
 }
 
@@ -100,78 +84,216 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-background text-foreground font-body;
+    @apply font-body;
+    margin: 0;
+    color: var(--bp-ink);
+    background-color: var(--bp-bg);
+    background-image:
+      linear-gradient(var(--bp-grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-grid-major) 1px, transparent 1px),
+      linear-gradient(var(--bp-grid-minor) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bp-grid-minor) 1px, transparent 1px);
+    background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  }
+
+  @media (max-width: 767px) {
+    body {
+      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
   }
+
+  /* Visible keyboard focus everywhere (WCAG 2.4.7). */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--bp-line);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer components {
-  .brutal-card {
-    @apply border-[3px] border-border bg-card p-6;
-    box-shadow: var(--shadow-brutal);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  .bp-container {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
   }
 
-  .brutal-card:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: var(--shadow-brutal-lg);
+  /* Small monospace caption, e.g. "SHEET 02 — INDEX OF WORKS". */
+  .bp-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bp-line);
+  }
+
+  .bp-mono {
+    font-family: var(--font-mono);
+  }
+
+  .bp-panel {
+    border: 2px solid var(--bp-line);
+    background: var(--bp-bg);
+  }
+
+  .bp-soft {
+    background: var(--bp-soft);
+  }
+
+  .bp-muted {
+    color: var(--bp-muted);
+  }
+
+  .bp-ink {
+    color: var(--bp-ink);
+  }
+
+  .bp-line-text {
+    color: var(--bp-line);
+  }
+
+  .bp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 2px solid var(--bp-line);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .bp-btn-primary {
+    @apply bp-btn;
+    background: var(--bp-line);
+    color: var(--bp-on-line);
+  }
+
+  .bp-btn-primary:hover {
+    background: var(--bp-ink);
+    border-color: var(--bp-ink);
+    color: var(--bp-bg);
+  }
+
+  .bp-btn-secondary {
+    @apply bp-btn;
+    background: var(--bp-bg);
+    color: var(--bp-line);
+  }
+
+  .bp-btn-secondary:hover {
+    background: var(--bp-soft);
+  }
+
+  .bp-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .bp-chip {
+    display: inline-block;
+    border: 1.5px solid var(--bp-line);
+    background: var(--bp-bg);
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--bp-ink);
+  }
+
+  .bp-link {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--bp-line);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    padding: 10px 0;
+    display: inline-block;
+  }
+
+  .bp-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .bp-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid var(--bp-line);
+    background: var(--bp-bg);
+    color: var(--bp-ink);
+    font-size: 15px;
+  }
+
+  .bp-input::placeholder {
+    color: var(--bp-muted);
+  }
+
+  /* Small square marks on two corners of a framed figure. */
+  .bp-corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--bp-line);
+    background: var(--bp-bg);
+  }
+
+  /* Older class names still used on the accessibility demos, restyled to match. */
+  .brutal-card {
+    @apply p-6;
+    border: 2px solid var(--bp-line);
+    background: var(--bp-bg);
   }
 
   .brutal-btn {
-    @apply border-[3px] border-border px-6 py-3 font-heading font-bold uppercase tracking-wider text-sm;
-    box-shadow: var(--shadow-brutal);
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    @apply inline-flex items-center justify-center gap-2;
+    min-height: 44px;
+    border: 2px solid var(--bp-line);
+    background: var(--bp-bg);
+    color: var(--bp-line);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: background-color 0.15s ease;
   }
 
   .brutal-btn:hover {
-    transform: translate(2px, 2px);
-    box-shadow: var(--shadow-brutal-hover);
+    background: var(--bp-soft);
   }
 
-  .brutal-btn:active {
-    transform: translate(4px, 4px);
-    box-shadow: none;
-  }
-
-  .brutal-btn-primary {
-    @apply brutal-btn bg-primary text-black;
-  }
-
-  .brutal-btn-secondary {
-    @apply brutal-btn bg-secondary text-black;
-  }
-
-  .brutal-btn-accent {
-    @apply brutal-btn bg-accent text-accent-foreground;
-  }
-
-  .brutal-underline {
-    @apply relative inline-block;
-  }
-
-  .brutal-underline::after {
-    content: '';
-    @apply absolute -bottom-1 left-0 w-full h-[4px] bg-primary;
-  }
-
-  .geometric-circle {
-    @apply absolute rounded-full border-[3px] border-border;
-  }
-
-  .geometric-square {
-    @apply absolute border-[3px] border-border;
-  }
-
-  .section-container {
-    @apply max-w-6xl mx-auto px-6 py-20;
-  }
-
-  .tag-badge {
-    @apply border-[2px] border-border px-3 py-1 text-xs font-heading font-bold uppercase tracking-wider;
-    box-shadow: 2px 2px 0px hsl(var(--border));
+  .brutal-btn[aria-pressed="true"] {
+    background: var(--bp-line);
+    color: var(--bp-on-line);
   }
 }

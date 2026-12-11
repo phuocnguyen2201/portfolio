@@ -1,53 +1,66 @@
 import React, { useEffect } from "react";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import Layout from "../components/Layout";
 import heroImage from "../assets/hero.png";
-import { useTheme } from "../context/useTheme";
 
 const AccessibilityDemo = () => {
-  const { isDark } = useTheme();
   useEffect(() => {
     document.title = "Accessibility Demo";
     window.scrollTo(0, 0);
   }, []);
 
-  return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Header />
-      <main className="pt-16">
-        <div className="max-w-6xl mx-auto px-6 py-20">
-          <header className="text-center mb-16">
-            <h1 className="font-heading text-5xl md:text-6xl font-bold mb-4">
-              WCAG 2.1 <span className={`${isDark ? 'text-primary' : 'text-secondary'} transition-colors duration-300`}>Accessibility</span> Demo
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              This interactive demo showcases four essential accessibility practices from WCAG 2.1 guidelines.
-              These practices ensure digital content is usable by people with disabilities, improving the experience
-              for screen reader users, keyboard navigators, and those with visual impairments.
-            </p>
-          </header>
+  const sections = [
+    { id: "screen-readers", label: "Screen readers" },
+    { id: "heading-order", label: "Heading order" },
+    { id: "color-contrast", label: "Color contrast" },
+    { id: "tab-order", label: "Tab order" },
+    { id: "alt-text", label: "Alt text" },
+  ];
 
-          <div className="space-y-16">
-            <HowScreenReaderWorksSection />
-            <HeadingOrderSection />
-            <ColorContrastSection />
-            <TabOrderSection />
-            <ImageDescriptionSection />
-          </div>
+  return (
+    <Layout>
+      <section className="grid gap-6 pb-10 pt-8 md:grid-cols-12 md:items-start md:pt-12">
+        <div className="flex flex-col gap-4 md:col-span-8">
+          <span className="bp-label">Sheet 03 — Accessibility</span>
+          <h1 className="m-0 text-[38px] font-bold leading-[1.06] tracking-[-0.01em] md:text-[56px]">
+            Accessibility, shown not told
+          </h1>
+          <p className="bp-muted m-0 text-base leading-relaxed md:text-lg">
+            Interactive demos of the basics I check on every project — the same WCAG 2.1 and 2.2 AA rules this site is
+            built to follow. They help screen reader users, keyboard navigators, and people with low vision.
+          </p>
         </div>
-      </main>
-      <Footer />
-    </div>
+        <nav aria-label="On this page" className="bp-panel px-5 py-4 md:col-span-3 md:col-start-10">
+          <span className="bp-label">On this sheet</span>
+          <ol className="m-0 mt-2 list-none p-0">
+            {sections.map((s, i) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="bp-mono bp-line-text inline-block py-2.5 text-sm underline underline-offset-4">
+                  {String(i + 1).padStart(2, "0")} {s.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </section>
+
+      <div className="flex flex-col gap-8 md:gap-10">
+        <HowScreenReaderWorksSection />
+        <HeadingOrderSection />
+        <ColorContrastSection />
+        <TabOrderSection />
+        <ImageDescriptionSection />
+      </div>
+    </Layout>
   );
 };
 
 const HowScreenReaderWorksSection = () => (
-  <section className="brutal-card">
-    <div className="tag-badge bg-accent text-accent-foreground text-lg inline-block mb-4">
+  <section id="screen-readers" className="brutal-card scroll-mt-6 md:p-8">
+    <div className="bp-label mb-3">
       Screen Reader Demo
     </div>
     <h2 className="font-heading text-3xl font-bold mb-4">How Screen Reader Work</h2>
-    <p className="text-muted-foreground mb-6">
+    <p className="bp-muted mb-6 leading-relaxed">
       Screen readers may announce the semantic role and the content in a different order depending on the implementation. The important part is that both pieces of <b className="text-lg">information are present: the semantic role and the visible content</b>.
     </p>
 
@@ -163,13 +176,13 @@ const HeadingOrderSection = () => {
     );
 
   return (
-    <section className="brutal-card">
+    <section id="heading-order" className="brutal-card scroll-mt-6 md:p-8">
         
-      <div className="tag-badge bg-primary text-black text-lg inline-block mb-4">
+      <div className="bp-label mb-3">
         Practice 1
       </div>
       <h2 className="font-heading text-3xl font-bold mb-4">Heading Order</h2>
-      <p className="text-muted-foreground mb-6">
+      <p className="bp-muted mb-6 leading-relaxed">
         Proper heading hierarchy (h1 → h2 → h3 → h4 → h5 → h6) helps screen readers understand page structure.
         Skipping heading levels can confuse users and make navigation difficult.
       </p>
@@ -255,12 +268,12 @@ const ColorContrastSection = () => {
   ];
 
   return (
-    <section className="brutal-card">
-      <div className="tag-badge bg-secondary text-lg text-black inline-block mb-4">
+    <section id="color-contrast" className="brutal-card scroll-mt-6 md:p-8">
+      <div className="bp-label mb-3">
         Practice 2
       </div>
       <h2 className="font-heading text-3xl font-bold mb-4">Color Contrast</h2>
-      <p className="text-muted-foreground mb-6">
+      <p className="bp-muted mb-6 leading-relaxed">
         Text must have sufficient contrast against its background. WCAG requires 4.5:1 for small text (&lt;18pt)
         and 3:1 for large text (≥18pt). Poor contrast makes content unreadable for users with visual impairments.
       </p>
@@ -326,14 +339,14 @@ const TabOrderSection = () => {
       <div className="rounded border border-border bg-muted p-3">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">First name</span>
-          <input className="brutal-btn border-[2px] px-4 py-2 bg-background w-full" type="text" placeholder="First name" />
+          <input className="bp-input" type="text" placeholder="First name" />
         </label>
         <code className="text-sm text-muted-foreground block mt-3">{`<label><input type="text" placeholder="First name" /></label>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">Last name</span>
-          <input className="brutal-btn border-[2px] px-4 py-2 bg-background w-full" type="text" placeholder="Last name" />
+          <input className="bp-input" type="text" placeholder="Last name" />
         </label>
         <code className="text-sm text-muted-foreground block mt-3">{`<label><input type="text" placeholder="Last name" /></label>`}</code>
       </div>
@@ -342,7 +355,7 @@ const TabOrderSection = () => {
         <code className="text-sm text-muted-foreground block mt-3">{`<button type="button">Submit</button>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
-        <a href="#top" className="brutal-btn border-[2px] px-4 py-2 inline-block">Back to top</a>
+        <a href="#top" className="brutal-btn border-[2px] px-4 py-2">Back to top</a>
         <code className="text-sm text-muted-foreground block mt-3">{`<a href="#top">Back to top</a>`}</code>
       </div>
     </div>
@@ -353,14 +366,14 @@ const TabOrderSection = () => {
       <div className="rounded border border-border bg-muted p-3">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">First name</span>
-          <input className="brutal-btn border-[2px] px-4 py-2 bg-background w-full" type="text" placeholder="First name" tabIndex={3} />
+          <input className="bp-input" type="text" placeholder="First name" tabIndex={3} />
         </label>
         <code className="text-sm text-muted-foreground block mt-3">{`<label><input type="text" placeholder="First name" tabindex="3" /></label>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
         <label className="flex flex-col gap-2">
           <span className="font-semibold">Last name</span>
-          <input className="brutal-btn border-[2px] px-4 py-2 bg-background w-full" type="text" placeholder="Last name" tabIndex={1} />
+          <input className="bp-input" type="text" placeholder="Last name" tabIndex={1} />
         </label>
         <code className="text-sm text-muted-foreground block mt-3">{`<label><input type="text" placeholder="Last name" tabindex="1" /></label>`}</code>
       </div>
@@ -369,7 +382,7 @@ const TabOrderSection = () => {
         <code className="text-sm text-muted-foreground block mt-3">{`<button type="button" tabindex="2">Submit</button>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
-        <a href="#top" className="brutal-btn border-[2px] px-4 py-2 inline-block" tabIndex={4}>Back to top</a>
+        <a href="#top" className="brutal-btn border-[2px] px-4 py-2" tabIndex={4}>Back to top</a>
         <code className="text-sm text-muted-foreground block mt-3">{`<a href="#top" tabindex="4">Back to top</a>`}</code>
       </div>
     </div>
@@ -396,12 +409,12 @@ const TabOrderSection = () => {
     );
 
   return (
-    <section className="brutal-card">
-      <div className="tag-badge bg-accent text-lg text-black inline-block mb-4">
+    <section id="tab-order" className="brutal-card scroll-mt-6 md:p-8">
+      <div className="bp-label mb-3">
         Practice 3
       </div>
       <h2 className="font-heading text-3xl font-bold mb-4">Tab Order (Keyboard Navigation)</h2>
-      <p className="text-muted-foreground mb-6">
+      <p className="bp-muted mb-6 leading-relaxed">
         Keyboard users navigate using Tab key. Elements should be focused in a logical order matching visual layout.
         Avoid positive tabindex values as they disrupt natural tab order. Use tabindex="0" only for custom focusable elements.
       </p>
@@ -485,12 +498,12 @@ const ImageDescriptionSection = () => {
     );
 
   return (
-    <section className="brutal-card">
-      <div className="tag-badge bg-primary text-black text-lg inline-block mb-4">
+    <section id="alt-text" className="brutal-card scroll-mt-6 md:p-8">
+      <div className="bp-label mb-3">
         Practice 4
       </div>
       <h2 className="font-heading text-3xl font-bold mb-4">Image Description (Alt Text)</h2>
-      <p className="text-muted-foreground mb-6">
+      <p className="bp-muted mb-6 leading-relaxed">
         Images need appropriate alt text for screen readers. Informative images should have descriptive alt text.
         Purely decorative images should have alt="" to be ignored by screen readers. Missing alt text results in generic announcements.
       </p>

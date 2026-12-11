@@ -1,330 +1,232 @@
-import { motion } from "framer-motion";
-import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Play, Globe } from "lucide-react";
 import { useEffect, useState } from "react";
-import { projects } from "../data/projects";
+import { Link, useLocation, useParams } from "react-router-dom";
+import { ExternalLink, Globe, Play } from "lucide-react";
+import Layout from "../components/Layout";
+import ProjectThumbnail from "../components/ProjectThumbnail";
+import { projects, projectPart, projectTypeLabel } from "../data/projects";
 import { isYouTubeShortsUrl, toYouTubeEmbedUrl } from "../lib/youtube";
-import { useTheme } from "../context/useTheme";
-import Footer from "../components/Footer";
 
 const ProjectDetailsPage = () => {
-  useTheme();
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const location = useLocation();
-  
-  const project = projects.find(p => p.slug === slug);
-  const referrer = (location.state as any)?.referrer || "home";
-  const introVideoEmbedUrl = project?.introVideoUrl
-    ? toYouTubeEmbedUrl(project.introVideoUrl)
-    : null;
+  const project = projects.find((p) => p.slug === slug);
+  const referrer = (location.state as { referrer?: string } | null)?.referrer ?? "home";
+  const back = referrer === "projects" ? { to: "/projects", label: "Projects" } : { to: "/#projects", label: "Home" };
+
+  const introVideoEmbedUrl = project?.introVideoUrl ? toYouTubeEmbedUrl(project.introVideoUrl) : null;
   // Shorts are vertical; everything else gets the usual widescreen frame.
-  const introVideoIsVertical = project?.introVideoUrl
-    ? isYouTubeShortsUrl(project.introVideoUrl)
-    : false;
+  const introVideoIsVertical = project?.introVideoUrl ? isYouTubeShortsUrl(project.introVideoUrl) : false;
   // The YouTube player loads only after a click: its markup fails axe rules we can't fix, and it sets cookies.
   const [playingSlug, setPlayingSlug] = useState<string | null>(null);
 
-  // Scroll to top when component mounts
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
 
-  // Update page title
   // SEO wants titles of 60 characters or fewer; long project names drop the suffix.
-  const fullTitle = project ? `${project.title} | Bruce's Portfolio` : "";
+  const fullTitle = project ? `${project.title} | Bruce Nguyen` : "Project not found | Bruce Nguyen";
   const pageTitle = fullTitle.length <= 60 ? fullTitle : project?.title.slice(0, 60);
   useEffect(() => {
-    if (pageTitle) {
-      document.title = pageTitle;
-    }
+    if (pageTitle) document.title = pageTitle;
   }, [pageTitle]);
-
-  const handleGoBack = () => {
-    if (referrer === "projects") {
-      navigate("/projects");
-    } else {
-      navigate("/#projects");
-    }
-  };
 
   if (!project) {
     return (
-      <main className="w-full px-6 py-20 min-h-[80vh] flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="font-heading text-3xl font-bold mb-4">Project Not Found</h1>
-          <button 
-            onClick={handleGoBack}
-            className="brutal-btn text-sm border-[2px] px-4 py-2 inline-flex items-center gap-2"
-          >
-            <ArrowLeft size={14} /> Back
-          </button>
-        </div>
-      </main>
+      <Layout>
+        <section className="flex flex-col items-start gap-5 py-16">
+          <span className="bp-label">Error — drawing not found</span>
+          <h1 className="m-0 text-4xl font-bold md:text-5xl">Project not found</h1>
+          <p className="bp-muted m-0 text-lg">There's no project at this address.</p>
+          <Link to="/projects" className="bp-btn-primary">
+            See all projects <span aria-hidden="true">→</span>
+          </Link>
+        </section>
+      </Layout>
     );
   }
 
+  const part = projectPart(project.slug);
+  const index = projects.findIndex((p) => p.slug === project.slug);
+  const next = projects[(index + 1) % projects.length];
+  const features = project.tags.slice(0, 7);
+
   return (
-    <div className="max-h-screen bg-background">
-      <main>
-      {/* Header */}
-      <div className={`${project.color} border-b-[3px] border-border py-0 md:py-12`}>
-        <div className="w-full px-6 py-8">
-          <button
-            onClick={handleGoBack}
-            className="brutal-btn text-sm border-[2px] px-3 py-1.5 mb-6 inline-flex items-center gap-2 bg-background text-foreground"
-          >
-            <ArrowLeft size={14} /> Back
-          </button>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <h1 className="font-heading text-5xl md:text-6xl font-bold mb-4">{project.title}</h1>
-          </motion.div>
+    <Layout>
+      <nav aria-label="Breadcrumb" className="bp-mono pt-6 text-[13px] md:pt-8">
+        <ol className="bp-muted m-0 flex list-none items-center gap-2 p-0">
+          <li>
+            <Link to={back.to} className="bp-line-text inline-block py-3 underline underline-offset-4">
+              {back.label}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{project.title}</li>
+        </ol>
+      </nav>
+
+      <section className="grid gap-4 pb-8 pt-2 md:grid-cols-12 md:items-end md:gap-6 md:pb-10 md:pt-4">
+        <div className="flex flex-col gap-4 md:col-span-8">
+          <span className="bp-label">Part {part} · {projectTypeLabel[project.type]}</span>
+          <h1 className="m-0 text-[44px] font-bold leading-none tracking-[-0.02em] md:text-[64px]">{project.title}</h1>
+          <p className="bp-muted m-0 text-base leading-relaxed md:text-[19px]">{project.description}</p>
         </div>
-      </div>
-
-      {/* Main Content */}
-      <section className="w-full px-6 py-10">
-        <div className="max-w-4xl mx-auto">
-          {/* Introduction Video Section */}
-          {introVideoEmbedUrl && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="brutal-card mb-12"
-            >
-              <h2 className="font-heading text-2xl font-bold mb-2 flex items-center gap-2">
-                <Play size={20} className="text-primary" /> Introduction Vid
-              </h2>
-              <p className="text-muted-foreground text-sm mb-6">
-                A short walkthrough of {project.title} in action.
-              </p>
-
-              <div className={`mx-auto w-full ${introVideoIsVertical ? "max-w-[340px]" : ""}`}>
-                <div
-                  className={`relative border-[3px] border-border bg-muted ${
-                    introVideoIsVertical ? "aspect-[9/16]" : "aspect-video"
-                  }`}
-                  style={{ boxShadow: 'var(--shadow-brutal)' }}
-                >
-                  {playingSlug === slug ? (
-                    <iframe
-                      src={`${introVideoEmbedUrl}?autoplay=1`}
-                      title={`${project.title} introduction video`}
-                      className="absolute inset-0 w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allowFullScreen
-                    />
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setPlayingSlug(slug ?? null)}
-                      className="absolute inset-0 w-full h-full group"
-                    >
-                      <img
-                        src={`https://i.ytimg.com/vi/${introVideoEmbedUrl.split("/").pop()}/hqdefault.jpg`}
-                        alt=""
-                        loading="lazy"
-                        className="w-full h-full object-cover"
-                      />
-                      <span className="absolute inset-0 flex items-center justify-center">
-                        <span className="bg-primary text-primary-foreground border-[3px] border-border p-4 group-hover:scale-110 transition-transform">
-                          <Play size={28} aria-hidden="true" />
-                          <span className="sr-only">Play {project.title} introduction video</span>
-                        </span>
-                      </span>
-                    </button>
-                  )}
-                </div>
-                <a
-                  href={project.introVideoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="brutal-btn text-xs border-[2px] px-3 py-1.5 bg-background text-foreground inline-flex items-center gap-1.5 mt-4"
-                >
-                  <ExternalLink size={12} /> Watch on YouTube
-                </a>
-              </div>
-            </motion.div>
-          )}
-
-          {/* Overview Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="brutal-card mb-12"
-          >
-            <h2 className="font-heading text-2xl font-bold mb-4">Project Overview</h2>
-            <p className="text-foreground/90 leading-relaxed mb-6">
-              {project.details}
-            </p>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <h3 className="font-heading font-bold mb-2">Key Features</h3>
-                <ul className="space-y-2 text-foreground/80">
-                  {project.tags.slice(0, 5).map((tag) => (
-                    <li key={tag} className="flex items-start gap-2">
-                      <span className="text-primary font-bold">•</span>
-                      <span>{tag}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="font-heading font-bold mb-2">Technology Stack</h3>
-                <ul className="space-y-2 text-foreground/80">
-                  {project.techStack.map((tag) => (
-                    <li key={tag} className="flex items-start gap-2">
-                      <span className="text-secondary font-bold">•</span>
-                      <span>{tag}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Journey Section */}
-          {(project.story || project.journeyDocUrl || (project.journey && project.journey.length > 0)) && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="brutal-card mb-12"
-            >
-              <h2 className="font-heading text-2xl font-bold mb-6">Journey</h2>
-              
-              {project.story && (
-                <div className="mb-8">
-                  <h3 className="font-heading font-bold mb-3 text-lg">Story</h3>
-                  <p className="text-foreground/90 leading-relaxed">{project.story}</p>
-                </div>
-              )}
-              
-              {project.journey && project.journey.length > 0 && (
-                <div>
-                  <h3 className="font-heading font-bold mb-4 text-lg">Development Journey</h3>
-                  <div className="space-y-6">
-                    {project.journey.map((step, idx) => (
-                      <motion.div
-                        key={idx}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: idx * 0.1 }}
-                        className="border-l-4 border-primary pl-6"
-                      >
-                        <h4 className="font-heading font-semibold mb-2 text-base">
-                          {step.url ? (
-                            <a 
-                              href={step.url} 
-                              target="_blank" 
-                              rel="noreferrer"
-                              className="text-primary hover:underline"
-                            >
-                              {step.title}
-                            </a>
-                          ) : (
-                            step.title
-                          )}
-                        </h4>
-                        <p className="text-foreground/80 leading-relaxed">{step.description}</p>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {project.journeyDocUrl && (
-                <a
-                  href={project.journeyDocUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="brutal-btn text-xs border-[2px] px-3 py-1.5 bg-background text-foreground inline-flex items-center gap-1.5 mt-8"
-                >
-                  <ExternalLink size={12} /> More about development journey
-                </a>
-              )}
-            </motion.div>
-          )}
-
-        {/* Repository Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="brutal-card mb-12"
-          >
-            <h2 className="font-heading text-2xl font-bold mb-6">Access the Project</h2>
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="brutal-btn text-sm border-[2px] px-6 py-3 bg-primary text-primary-foreground inline-flex items-center gap-2 font-semibold"
-            >
-              <ExternalLink size={16} /> View on GitHub
+        <div className="flex flex-col gap-3 md:col-span-4 md:items-end">
+          <a href={project.repoUrl} target="_blank" rel="noreferrer" className="bp-btn-primary w-full md:w-auto">
+            View on GitHub <ExternalLink size={16} aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="bp-btn-secondary w-full md:w-auto">
+              <Globe size={16} aria-hidden="true" /> {project.liveLabel ?? "Live demo"}
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="brutal-btn text-sm border-[2px] px-6 py-3 bg-background text-foreground inline-flex items-center gap-2 font-semibold ml-3"
-              >
-                <Globe size={16} /> {project.liveLabel ?? "Live Demo"}
-              </a>
-            )}
-          </motion.div>
-
-
+          )}
         </div>
       </section>
 
-      {/* Related Projects */}
-      <section className="w-full px-6 py-20 bg-muted/50 border-t-[3px] border-border">
-        <div className="max-w-4xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-6">
-          {projects
-            .filter(p => p.slug !== slug)
-            .slice(0, 3)
-            .map((relatedProject) => (
-              <motion.div
-                key={relatedProject.slug}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4 }}
-                className="brutal-card"
-              >
-                <h3 className="font-heading text-lg font-bold mb-2">{relatedProject.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
-                  {relatedProject.description}
-                </p>
-                <Link
-                  to={`/project/${relatedProject.slug}`}
-                  className="brutal-btn text-xs border-[2px] px-3 py-1.5 bg-background text-foreground inline-flex items-center gap-1.5"
-                >
-                  <ExternalLink size={12} /> View Details
-                </Link>
-              </motion.div>
+      {/* Media: intro video when there is one, otherwise the cover image or blueprint placeholder. */}
+      {introVideoEmbedUrl ? (
+        <section aria-labelledby="video-title" className="bp-panel p-4 md:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="video-title" className="m-0 flex items-center gap-2 text-xl font-bold md:text-2xl">
+              <Play size={20} aria-hidden="true" className="bp-line-text" /> Introduction video
+            </h2>
+            <a href={project.introVideoUrl} target="_blank" rel="noreferrer" className="bp-link">
+              Watch on YouTube <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+          <div className={`mx-auto w-full ${introVideoIsVertical ? "max-w-[340px]" : ""}`}>
+            <div className={`relative border-2 border-border ${introVideoIsVertical ? "aspect-[9/16]" : "aspect-video"}`}>
+              {playingSlug === slug ? (
+                <iframe
+                  src={`${introVideoEmbedUrl}?autoplay=1`}
+                  title={`${project.title} introduction video`}
+                  className="absolute inset-0 h-full w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : (
+                <button type="button" onClick={() => setPlayingSlug(slug ?? null)} className="group absolute inset-0 h-full w-full">
+                  <img
+                    src={`https://i.ytimg.com/vi/${introVideoEmbedUrl.split("/").pop()}/hqdefault.jpg`}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span
+                      className="flex h-16 w-16 items-center justify-center border-2 border-border transition-transform group-hover:scale-105"
+                      style={{ background: "var(--bp-line)", color: "var(--bp-on-line)" }}
+                    >
+                      <Play size={28} aria-hidden="true" />
+                      <span className="sr-only">Play {project.title} introduction video</span>
+                    </span>
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <div className="bp-panel p-4 md:p-6">
+          <ProjectThumbnail project={project} part={part} />
+        </div>
+      )}
+
+      <section className="mt-12 grid gap-8 md:mt-14 md:grid-cols-12 md:gap-6">
+        <div className="flex flex-col gap-3.5 md:col-span-7">
+          <span className="bp-label">01 — Overview</span>
+          <h2 className="m-0 text-[28px] font-bold md:text-[32px]">Project overview</h2>
+          <p className="m-0 text-base leading-[1.7] md:text-[17px]">{project.details}</p>
+          {project.story && (
+            <>
+              <h2 className="m-0 mt-6 text-[28px] font-bold md:text-[32px]">Story</h2>
+              <p className="m-0 text-base leading-[1.7] md:text-[17px]">{project.story}</p>
+            </>
+          )}
+        </div>
+        <aside aria-labelledby="features-title" className="bp-panel self-start p-5 md:col-span-4 md:col-start-9 md:p-6">
+          <h2 id="features-title" className="bp-label m-0 font-normal">02 — Key features</h2>
+          <ul className="m-0 mt-3 list-none p-0">
+            {features.map((tag, i) => (
+              <li key={tag} className="flex gap-3 border-b border-dashed border-border py-2.5 text-[15px] md:text-base">
+                <span className="bp-mono bp-line-text pt-0.5 text-xs md:text-[13px]">F{String(i + 1).padStart(2, "0")}</span>
+                {tag}
+              </li>
             ))}
-        </div>
-         </div>
+          </ul>
+        </aside>
       </section>
-      </main>
-      <Footer />
-    </div>
-   
+
+      <section aria-labelledby="stack-title" className="mt-12 flex flex-col gap-3.5 md:mt-14">
+        <span className="bp-label">03 — Bill of materials</span>
+        <h2 id="stack-title" className="m-0 text-[28px] font-bold md:text-[32px]">Technology stack</h2>
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {project.techStack.map((t) => (
+            <li key={t} className="bp-chip">{t}</li>
+          ))}
+        </ul>
+      </section>
+
+      {project.journey.length > 0 && (
+        <section aria-labelledby="journey-title" className="mt-12 flex flex-col gap-3.5 md:mt-14">
+          <span className="bp-label">04 — Build log</span>
+          <h2 id="journey-title" className="m-0 mb-3 text-[28px] font-bold md:text-[32px]">Development journey</h2>
+          <ol className="m-0 ml-5 list-none border-l-2 border-dashed border-border p-0 md:ml-[22px]">
+            {project.journey.map((step, i) => (
+              <li key={step.title} className="grid grid-cols-[40px_minmax(0,1fr)] gap-x-3.5 pb-6 md:grid-cols-[44px_minmax(0,1fr)] md:gap-x-5 md:pb-7">
+                <span
+                  aria-hidden="true"
+                  className="bp-mono bp-line-text -ml-[21px] flex h-10 w-10 items-center justify-center border-2 border-border text-[13px] font-medium md:-ml-[23px] md:h-11 md:w-11 md:text-sm"
+                  style={{ background: "var(--bp-bg)" }}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="flex flex-col gap-1.5 pt-1.5 md:pt-2">
+                  <h3 className="m-0 text-lg font-bold leading-snug md:text-xl">
+                    {step.url ? (
+                      <a href={step.url} target="_blank" rel="noreferrer" className="bp-line-text underline underline-offset-4">
+                        {step.title}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      step.title
+                    )}
+                  </h3>
+                  <p className="bp-muted m-0 text-[15px] leading-relaxed md:text-base">{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          {project.journeyDocUrl && (
+            <a href={project.journeyDocUrl} target="_blank" rel="noreferrer" className="bp-link self-start">
+              More about the development journey <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </section>
+      )}
+
+      <section aria-labelledby="access-title" className="bp-panel mt-6 flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-8">
+        <div className="flex flex-col gap-2">
+          <span className="bp-label">05 — Access</span>
+          <h2 id="access-title" className="m-0 text-2xl font-bold md:text-[26px]">Access the project</h2>
+        </div>
+        <div className="flex flex-col gap-3 md:flex-row">
+          <a href={project.repoUrl} target="_blank" rel="noreferrer" className="bp-btn-primary">
+            Source code <ExternalLink size={16} aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          {next && next.slug !== project.slug && (
+            <Link to={`/project/${next.slug}`} state={{ referrer }} className="bp-btn-secondary">
+              Next: {next.title} <span aria-hidden="true">→</span>
+            </Link>
+          )}
+        </div>
+      </section>
+    </Layout>
   );
 };
 

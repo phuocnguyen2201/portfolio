@@ -1,33 +1,26 @@
 const Footer = () => {
   return (
-    <footer className="border-t-[3px] border-border bg-card" id="contact">
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        <div className="grid md:grid-cols-3 gap-8 items-start">
-          <div>
-            <h3 className="font-heading font-bold text-xl mb-2">
-              <span className="text-primary">◆</span> Portfolio
-            </h3>
-            <p className="text-muted-foreground text-sm">
-              Building bold digital experiences.
-            </p>
-          </div>
-          <div>
-            <h4 className="font-heading font-bold text-sm mb-3 uppercase tracking-wider">Links</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="https://github.com/phuocnguyen2201" className="text-muted-foreground hover:text-primary transition-colors">GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/phuocnguyen2201/" className="text-muted-foreground hover:text-primary transition-colors">LinkedIn</a></li>
-            </ul>
-
-          </div>
-          <div>
-            <h4 className="font-heading font-bold text-sm mb-3 uppercase tracking-wider">Contact</h4>
-            <a href="mailto:phuocnguyen2201@gmail.com" className="brutal-btn-primary text-xs">
-              phuocnguyen2201@gmail.com
-            </a>
-          </div>
+    <footer id="contact" className="bp-container mt-auto">
+      <div className="grid gap-8 border-t-2 border-border py-10 md:grid-cols-12 md:py-12">
+        <div className="flex flex-col gap-3 md:col-span-7">
+          <span className="bp-label">Contact</span>
+          <h2 className="m-0 text-[28px] font-bold leading-tight md:text-4xl">Have a plan that needs building?</h2>
+          <a href="mailto:phuocnguyen2201@gmail.com" className="bp-link self-start text-[15px] md:text-lg">
+            phuocnguyen2201@gmail.com
+          </a>
         </div>
-        <div className="mt-12 pt-6 border-t-[2px] border-border text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Bruce Nguyen. All rights reserved.
+        <div className="flex flex-col gap-1 md:col-span-4 md:col-start-9">
+          <nav aria-label="Social" className="bp-mono flex gap-6 text-sm md:flex-col md:gap-1">
+            <a href="https://github.com/phuocnguyen2201" className="bp-ink py-2.5 underline underline-offset-4">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/phuocnguyen2201/" className="bp-ink py-2.5 underline underline-offset-4">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+          <p className="bp-mono bp-muted m-0 pt-2 text-xs">
+            © {new Date().getFullYear()} BRUCE NG — DRAWN &amp; BUILT IN-HOUSE
+          </p>
         </div>
       </div>
     </footer>
