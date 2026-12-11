@@ -97,17 +97,46 @@
     margin: 0;
     color: var(--bp-ink);
     background-color: var(--bp-bg);
+  }
+
+  /*
+   * The blueprint grid is pinned to the window: it stands still while the
+   * page scrolls over it. Its lines start at the sheet's left edge, so the
+   * sheet's borders always sit on a grid line.
+   */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-image:
       linear-gradient(var(--bp-grid-major) 1px, transparent 1px),
       linear-gradient(90deg, var(--bp-grid-major) 1px, transparent 1px),
       linear-gradient(var(--bp-grid-minor) 1px, transparent 1px),
       linear-gradient(90deg, var(--bp-grid-minor) 1px, transparent 1px);
-    background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: 16px 0;
   }
 
-  @media (max-width: 767px) {
-    body {
-      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  @media (min-width: 768px) {
+    body::before {
+      background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+      background-position: 32px 0;
+    }
+  }
+
+  /*
+   * Wide windows: the 1152px sheet is centred, so each layer starts at its edge.
+   * A percentage offset is measured as p × (width − tile), hence + tile/2.
+   */
+  @media (min-width: 1216px) {
+    body::before {
+      background-position:
+        calc(50% - 512px) 0,
+        calc(50% - 512px) 0,
+        calc(50% - 560px) 0,
+        calc(50% - 560px) 0;
     }
   }
 
@@ -137,8 +166,29 @@
 }
 
 @layer components {
+  /* White drawing sheet the whole page sits on; the grid shows only around it. */
+  .bp-sheet {
+    position: relative;
+    margin-inline: 16px;
+    background: var(--bp-bg);
+    border-inline: 1.5px solid var(--bp-line);
+  }
+
+  @media (min-width: 768px) {
+    .bp-sheet {
+      margin-inline: 32px;
+    }
+  }
+
+  @media (min-width: 1216px) {
+    .bp-sheet {
+      width: 1152px;
+      margin-inline: auto;
+    }
+  }
+
   .bp-container {
-    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+    @apply w-full px-3 sm:px-5 md:px-8;
   }
 
   /* Small monospace caption, e.g. "SHEET 02 — INDEX OF WORKS". */
@@ -199,10 +249,11 @@
     color: var(--bp-on-line);
   }
 
-  .bp-btn-primary:hover {
-    background: var(--bp-ink);
-    border-color: var(--bp-ink);
-    color: var(--bp-bg);
+  /* Solid buttons turn into an outline when pointed at or pressed. */
+  .bp-btn-primary:hover,
+  .bp-btn-primary:active {
+    background: var(--bp-bg);
+    color: var(--bp-line);
   }
 
   .bp-btn-secondary {
@@ -211,8 +262,11 @@
     color: var(--bp-line);
   }
 
-  .bp-btn-secondary:hover {
-    background: var(--bp-soft);
+  /* Outline buttons fill with solid blue when pointed at or pressed. */
+  .bp-btn-secondary:hover,
+  .bp-btn-secondary:active {
+    background: var(--bp-line);
+    color: var(--bp-on-line);
   }
 
   .bp-btn:disabled {
@@ -241,8 +295,61 @@
     display: inline-block;
   }
 
-  .bp-link:hover {
-    text-decoration-thickness: 2px;
+  .bp-link:hover,
+  .bp-link:active {
+    background: var(--bp-line);
+    color: var(--bp-on-line);
+    box-shadow: 0 0 0 4px var(--bp-line);
+    text-decoration: none;
+  }
+
+  /*
+   * Hover/press helpers for controls whose resting colours are set inline.
+   * !important lets the hover colour win over those inline styles.
+   */
+  .bp-hover-fill,
+  .bp-hover-invert,
+  .bp-hover-link,
+  .bp-btn,
+  .brutal-btn {
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+  }
+
+  .bp-hover-fill:hover,
+  .bp-hover-fill:active {
+    background: var(--bp-line) !important;
+    color: var(--bp-on-line) !important;
+    border-color: var(--bp-line) !important;
+  }
+
+  .bp-hover-invert:hover,
+  .bp-hover-invert:active {
+    background: var(--bp-bg) !important;
+    color: var(--bp-line) !important;
+  }
+
+  .bp-hover-link:hover,
+  .bp-hover-link:active {
+    background: var(--bp-line);
+    color: var(--bp-on-line) !important;
+    box-shadow: 0 0 0 4px var(--bp-line);
+    text-decoration: none;
+  }
+
+  .bp-hover-row:hover,
+  .bp-hover-row:active {
+    background: var(--bp-soft);
+  }
+
+  .bp-hover-dot:hover > span {
+    background: var(--bp-line) !important;
+  }
+
+  .bp-btn:active,
+  .brutal-btn:active,
+  .bp-hover-fill:active,
+  .bp-hover-invert:active {
+    transform: translateY(1px);
   }
 
   .bp-input {
@@ -288,8 +395,10 @@
     transition: background-color 0.15s ease;
   }
 
-  .brutal-btn:hover {
-    background: var(--bp-soft);
+  .brutal-btn:hover,
+  .brutal-btn:active {
+    background: var(--bp-line);
+    color: var(--bp-on-line);
   }
 
   .brutal-btn[aria-pressed="true"] {

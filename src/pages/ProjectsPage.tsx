@@ -114,7 +114,7 @@ const ProjectsPage = () => {
                   type="button"
                   onClick={() => changeType(t.value)}
                   aria-pressed={active}
-                  className="bp-mono min-h-[44px] border-2 border-border px-4 text-[13px] font-medium uppercase tracking-[0.06em]"
+                  className="bp-hover-fill bp-mono min-h-[44px] border-2 border-border px-4 text-[13px] font-medium uppercase tracking-[0.06em]"
                   style={{
                     background: active ? "var(--bp-line)" : "var(--bp-bg)",
                     color: active ? "var(--bp-on-line)" : "var(--bp-line)",
