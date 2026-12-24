@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 1059" width="1032" height="1059" font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><title>A11y Site Scanner: where data lives</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#e6eeff"/></marker></defs><rect width="1032" height="1059" fill="#0b1220"/>
+<rect x="1" y="4" width="24" height="18" rx="5" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="34" y="18" font-size="13" font-weight="400" fill="#e6eeff" text-anchor="start">Essential: lost for good if this copy is lost</text>
+<rect x="501" y="4" width="24" height="18" rx="5" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="534" y="18" font-size="13" font-weight="400" fill="#e6eeff" text-anchor="start">Non-essential: can be rebuilt, or the app works without it</text>
+<rect x="411" y="41" width="620" height="157" rx="14" fill="#0c2f33" stroke="#2dd4bf" stroke-width="2"/>
+<path d="M435,54l11,11l-11,11l-11,-11z" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="435" cy="65" r="3.2" fill="#2dd4bf"/>
+<text x="456" y="71" font-size="18" font-weight="700" fill="#e6eeff" text-anchor="start">Netlify</text>
+<text x="522.67" y="71" font-size="13" font-weight="400" fill="#a9bbd8" text-anchor="start">runs the web app; keeps no user data</text>
+<path d="M493,89l19,11v22l-19,11l-19,-11v-22z" fill="#0f766e" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round"/>
+<path transform="translate(485.5 99)" d="M9 0L0 13H7L4 24L15 9H8L12 0z" fill="#ffffff"/>
+<text x="493" y="151" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="middle">log-in</text>
+<text x="493" y="168" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">Signs people in and</text>
+<text x="493" y="184" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">out</text>
+<path d="M631,89l19,11v22l-19,11l-19,-11v-22z" fill="#0f766e" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round"/>
+<path transform="translate(623.5 99)" d="M9 0L0 13H7L4 24L15 9H8L12 0z" fill="#ffffff"/>
+<text x="631" y="151" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="middle">start-check</text>
+<text x="631" y="168" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">Adds a check to the</text>
+<text x="631" y="184" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">queue</text>
+<path d="M769,89l19,11v22l-19,11l-19,-11v-22z" fill="#0f766e" stroke="#0f766e" stroke-width="1.5" stroke-linejoin="round"/>
+<path transform="translate(761.5 99)" d="M9 0L0 13H7L4 24L15 9H8L12 0z" fill="#ffffff"/>
+<text x="769" y="151" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="middle">make-report</text>
+<text x="769" y="168" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">Builds report</text>
+<text x="769" y="184" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">downloads</text>
+<rect x="844" y="103" width="174" height="66" rx="7" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="854" y="124" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">App settings</text>
+<text x="854" y="141" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Limits and connections;</text>
+<text x="854" y="157" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">re-enter</text>
+<polyline points="721,202 721,260" fill="none" stroke="#e6eeff" stroke-width="1.8" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="735" y="227.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="start">Sign-ins, new checks and markings go down;</text>
+<text x="735" y="243.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="start">accounts and results come back</text>
+<rect x="411" y="264" width="620" height="429" rx="14" fill="#0c3326" stroke="#3ecf8e" stroke-width="2"/>
+<path d="M426,281v14a8,3.5 0 0 0 16,0v-14M426,288a8,3.5 0 0 0 16,0" fill="none" stroke="#34b67a" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="434" cy="281" rx="8" ry="3.5" fill="none" stroke="#34b67a" stroke-width="2"/>
+<text x="456" y="294" font-size="18" font-weight="700" fill="#e6eeff" text-anchor="start">Supabase</text>
+<text x="552.62" y="294" font-size="13" font-weight="400" fill="#a9bbd8" text-anchor="start">the main store</text>
+<path d="M572,326V663A223,17 0 0 0 1018,663V326" fill="#0b1220" stroke="#34b67a" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="795" cy="326" rx="223" ry="17" fill="#14432f" stroke="#34b67a" stroke-width="2"/>
+<text x="795" y="331" font-size="15" font-weight="700" fill="#e6eeff" text-anchor="middle">Database</text>
+<rect x="586" y="355" width="204" height="66" rx="7" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="596" y="376" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">Member accounts</text>
+<text x="596" y="393" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">Email and sign-in details</text>
+<rect x="800" y="355" width="204" height="66" rx="7" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="810" y="376" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">Premium list</text>
+<text x="810" y="393" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">Who has premium, granted by</text>
+<text x="810" y="409" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">hand</text>
+<rect x="586" y="431" width="204" height="66" rx="7" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="596" y="452" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">Check history</text>
+<text x="596" y="469" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">Websites added and every past</text>
+<text x="596" y="485" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">check</text>
+<rect x="800" y="431" width="204" height="66" rx="7" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="810" y="452" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">Detailed findings</text>
+<text x="810" y="469" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">Issues, scores and audits</text>
+<rect x="586" y="507" width="204" height="66" rx="7" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="596" y="528" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">Personal markings</text>
+<text x="596" y="545" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">False alarms, exclusions and</text>
+<text x="596" y="561" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">notes</text>
+<rect x="800" y="507" width="204" height="66" rx="7" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="810" y="528" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Job queue</text>
+<text x="810" y="545" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Waiting and running checks</text>
+<rect x="586" y="583" width="204" height="66" rx="7" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="596" y="604" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Score totals</text>
+<text x="596" y="621" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Can be added up again from</text>
+<text x="596" y="637" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">findings</text>
+<rect x="800" y="583" width="204" height="66" rx="7" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="810" y="604" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Guest limiter</text>
+<text x="810" y="621" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Spaces out checks by guests</text>
+<rect x="424" y="321" width="134" height="88" rx="10" fill="#0b1220" stroke="#34b67a" stroke-width="1.5"/>
+<text x="491" y="353.5" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="middle">Results access</text>
+<text x="491" y="370.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">Shows people only</text>
+<text x="491" y="386.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">their own results</text>
+<rect x="424" y="450.5" width="134" height="88" rx="10" fill="#0b1220" stroke="#34b67a" stroke-width="1.5"/>
+<text x="491" y="483" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="middle">Live updates</text>
+<text x="491" y="500" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">Announces progress</text>
+<text x="491" y="516" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">as it happens</text>
+<rect x="424" y="580" width="134" height="88" rx="10" fill="#0b1220" stroke="#34b67a" stroke-width="1.5"/>
+<text x="491" y="604.5" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="middle">Sign-in service</text>
+<text x="491" y="621.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">Checks logins and</text>
+<text x="491" y="637.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">sends account</text>
+<text x="491" y="653.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">emails</text>
+<polyline points="721,697 721,755" fill="none" stroke="#e6eeff" stroke-width="1.8" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="735" y="722.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="start">Jobs, markings and usage totals go down;</text>
+<text x="735" y="738.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="start">findings, scores and progress come back</text>
+<rect x="589" y="759" width="442" height="297" rx="14" fill="#1b2536" stroke="#7f90ad" stroke-width="2"/>
+<path d="M619,776C616,767 606,766 602,770C605,777 612,779 619,778C626,779 633,777 636,770C632,766 622,767 619,776z" fill="#4c9a2a" stroke="#2f6b17" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="610" cy="783" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="619" cy="782" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="628" cy="783" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="608" cy="790" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="615" cy="790" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="623" cy="790" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="630" cy="790" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="612" cy="797" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="619" cy="797" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="626" cy="797" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<circle cx="619" cy="803" r="5.3" fill="#c51a4a" stroke="#8f0f33"/>
+<text x="646" y="789" font-size="18" font-weight="700" fill="#e6eeff" text-anchor="start">Raspberry Pi</text>
+<text x="769.14" y="789" font-size="13" font-weight="400" fill="#a9bbd8" text-anchor="start">does the checking; keeps nothing essential</text>
+<path d="M788,821q0,-8 8,-8H880l14,18H1010q8,0 8,8V1035q0,8 -8,8H796q-8,0 -8,-8z" fill="#3d2f10" stroke="#d6a23c" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="800" y="831" font-size="13.5" font-weight="700" fill="#e6eeff" text-anchor="start">Local files</text>
+<path d="M800,845H992L1006,859V895H800z" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M992,845V859H1006z" fill="#18233a" stroke="#7f90ad" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="810" y="866" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Owner login</text>
+<text x="810" y="883" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Made again with one command</text>
+<path d="M800,905H992L1006,919V955H800z" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M992,905V919H1006z" fill="#18233a" stroke="#7f90ad" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="810" y="926" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Pi settings</text>
+<text x="810" y="943" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Limits and connections; re-enter</text>
+<path d="M800,965H992L1006,979V1031H800z" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M992,965V979H1006z" fill="#18233a" stroke="#7f90ad" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="810" y="986" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Activity log</text>
+<text x="810" y="1003" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Old entries are cleared by</text>
+<text x="810" y="1019" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">themselves</text>
+<rect x="602" y="813" width="172" height="76" rx="10" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5"/>
+<text x="688" y="839.5" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="middle">Page checkers</text>
+<text x="688" y="856.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">Test public websites,</text>
+<text x="688" y="872.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">make reports</text>
+<rect x="602" y="967" width="172" height="76" rx="10" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5"/>
+<text x="688" y="993.5" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="middle">Usage dashboard</text>
+<text x="688" y="1010.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">Shows totals, for the</text>
+<text x="688" y="1026.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">owner only</text>
+<rect x="1" y="928" width="268" height="128" rx="12" fill="#0b1220" stroke="#334155" stroke-width="2.5"/>
+<path d="M1,979V940q0,-12 12,-12H257q12,0 12,12V979z" fill="#334155" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="15" cy="953" r="4.5" fill="#f87171"/>
+<circle cx="29" cy="953" r="4.5" fill="#fbbf24"/>
+<circle cx="43" cy="953" r="4.5" fill="#4ade80"/>
+<rect x="58" y="934" width="202" height="38" rx="11" fill="#0f172a" stroke="none" stroke-width="1.5"/>
+<text x="68" y="949.5" font-size="12.5" font-weight="700" fill="#e6eeff" text-anchor="start">Owner’s browser: usage</text>
+<text x="68" y="965.5" font-size="12.5" font-weight="700" fill="#e6eeff" text-anchor="start">dashboard</text>
+<rect x="14" y="993" width="242" height="50" rx="7" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="1014" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Owner sign-in</text>
+<text x="24" y="1031" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Replaced by signing in again</text>
+<rect x="1" y="41" width="268" height="869" rx="12" fill="#0b1220" stroke="#334155" stroke-width="2.5"/>
+<path d="M1,76V53q0,-12 12,-12H257q12,0 12,12V76z" fill="#334155" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="15" cy="58" r="4.5" fill="#f87171"/>
+<circle cx="29" cy="58" r="4.5" fill="#fbbf24"/>
+<circle cx="43" cy="58" r="4.5" fill="#4ade80"/>
+<rect x="58" y="47" width="202" height="22" rx="11" fill="#0f172a" stroke="none" stroke-width="1.5"/>
+<text x="68" y="62.5" font-size="12.5" font-weight="700" fill="#e6eeff" text-anchor="start">User’s browser: web app</text>
+<rect x="14" y="90" width="242" height="152" rx="8" fill="#141f33" stroke="#475569" stroke-width="1.5"/>
+<text x="26" y="114" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Check a website</text>
+<rect x="26" y="125" width="154" height="28" rx="5" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5"/>
+<text x="36" y="143.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Website address</text>
+<rect x="188" y="125" width="56" height="28" rx="5" fill="#334155" stroke="none" stroke-width="1.5"/>
+<text x="216" y="143.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Start</text>
+<text x="26" y="174" font-size="12.5" font-weight="600" fill="#a9bbd8" text-anchor="start">Access</text>
+<rect x="26" y="181" width="66" height="6" rx="3" fill="#2b3a55" stroke="none" stroke-width="1.5"/>
+<rect x="26" y="181" width="56.76" height="6" rx="3" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="102" y="174" font-size="12.5" font-weight="600" fill="#a9bbd8" text-anchor="start">Search</text>
+<rect x="102" y="181" width="66" height="6" rx="3" fill="#2b3a55" stroke="none" stroke-width="1.5"/>
+<rect x="102" y="181" width="46.2" height="6" rx="3" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="178" y="174" font-size="12.5" font-weight="600" fill="#a9bbd8" text-anchor="start">Speed</text>
+<rect x="178" y="181" width="66" height="6" rx="3" fill="#2b3a55" stroke="none" stroke-width="1.5"/>
+<rect x="178" y="181" width="36.3" height="6" rx="3" fill="#94a3b8" stroke="none" stroke-width="1.5"/>
+<text x="26" y="209" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Results are loaded when viewed, not</text>
+<text x="26" y="225" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">saved here</text>
+<text x="14" y="336.33" font-size="14" font-weight="700" fill="#a9bbd8" text-anchor="start">Kept in the browser</text>
+<rect x="14" y="346.33" width="242" height="66" rx="7" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="24" y="367.33" font-size="14" font-weight="600" fill="#ffffff" text-anchor="start">Guest mode</text>
+<text x="24" y="384.33" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">Results can only be reopened in this</text>
+<text x="24" y="400.33" font-size="12.5" font-weight="400" fill="#ffffff" text-anchor="start">browser</text>
+<rect x="14" y="422.33" width="242" height="50" rx="7" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="443.33" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Member sign-in</text>
+<text x="24" y="460.33" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Replaced by signing in again</text>
+<rect x="14" y="482.33" width="242" height="50" rx="7" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="503.33" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Preferences</text>
+<text x="24" y="520.33" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Colour theme and email choice</text>
+<rect x="14" y="618.67" width="242" height="64" rx="10" fill="#33260a" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="135" y="646.67" font-size="14" font-weight="700" fill="#e6eeff" text-anchor="middle">Progress running in the</text>
+<text x="135" y="664.67" font-size="14" font-weight="700" fill="#e6eeff" text-anchor="middle">background</text>
+<text x="14" y="777" font-size="14" font-weight="700" fill="#a9bbd8" text-anchor="start">Report copies</text>
+<rect x="14" y="787" width="242" height="50" rx="7" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="808" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Downloads folder</text>
+<text x="24" y="825" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">Excel, CSV and Markdown reports</text>
+<rect x="14" y="847" width="242" height="50" rx="7" fill="#0b1220" stroke="#7f90ad" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="868" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="start">Email inbox</text>
+<text x="24" y="885" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="start">PDF, Excel and Markdown reports</text>
+<polyline points="276,119.5 406,119.5" fill="none" stroke="#e6eeff" stroke-width="1.8" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="340" y="61.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">Page views,</text>
+<text x="340" y="77.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">sign-ins, new</text>
+<text x="340" y="93.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">checks and</text>
+<text x="340" y="109.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">downloads</text>
+<polyline points="423,365 276,365" fill="none" stroke="#e6eeff" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="340" y="355" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">Own results</text>
+<polyline points="423,494.5 276,494.5" fill="none" stroke="#e6eeff" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="340" y="468.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">Live progress</text>
+<text x="340" y="484.5" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">updates</text>
+<polyline points="423,624 276,624" fill="none" stroke="#e6eeff" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="340" y="582" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">Confirm-address and</text>
+<text x="340" y="598" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">password-reset</text>
+<text x="340" y="614" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">emails</text>
+<rect x="410" y="833" width="112" height="78" rx="10" fill="#141f33" stroke="#7f90ad" stroke-width="1.5"/>
+<text x="466" y="860.5" font-size="14" font-weight="600" fill="#e6eeff" text-anchor="middle">Email service</text>
+<text x="466" y="877.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">Delivers finished</text>
+<text x="466" y="893.5" font-size="12.5" font-weight="400" fill="#a9bbd8" text-anchor="middle">reports</text>
+<polyline points="408,872 276,872" fill="none" stroke="#e6eeff" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="340" y="846" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">Finished-report</text>
+<text x="340" y="862" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">email</text>
+<polyline points="586,872 526,872" fill="none" stroke="#e6eeff" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="555" y="862" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">Reports</text>
+<polyline points="276,1005 599,1005" fill="none" stroke="#e6eeff" stroke-width="1.8" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="432" y="979" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">Owner sign-in, usage totals and</text>
+<text x="432" y="995" font-size="12.5" font-weight="600" fill="#e6eeff" text-anchor="middle">usage downloads</text>
+</svg>
