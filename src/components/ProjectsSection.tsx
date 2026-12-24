@@ -46,7 +46,15 @@ const ProjectsSection = () => {
               <span className="bp-label">
                 Part {projectPart(current.slug)} · {projectTypeLabel[current.type]}
               </span>
-              <h3 className="m-0 text-2xl font-bold leading-tight md:text-[32px]">{current.title}</h3>
+              <h3 className="m-0 text-2xl font-bold leading-tight md:text-[32px]">
+                <Link
+                  to={`/project/${current.slug}`}
+                  state={{ referrer: "home" }}
+                  className="bp-hover-link underline decoration-2 underline-offset-4"
+                >
+                  {current.title}
+                </Link>
+              </h3>
               <p className="bp-muted m-0 text-[15px] leading-relaxed md:text-[17px]">{current.description}</p>
               <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags">
                 {current.tags.slice(0, 3).map((tag) => (

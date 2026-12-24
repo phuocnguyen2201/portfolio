@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { ExternalLink, Globe, Play } from "lucide-react";
+import ArchitectureFigure from "../components/ArchitectureFigure";
 import Layout from "../components/Layout";
 import ProjectThumbnail from "../components/ProjectThumbnail";
 import { projects, projectPart, projectTypeLabel } from "../data/projects";
@@ -49,6 +50,8 @@ const ProjectDetailsPage = () => {
   const index = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(index + 1) % projects.length];
   const features = project.tags.slice(0, 7);
+  // Architecture and build log are optional, so the last section's number depends on them.
+  const accessNumber = `0${4 + (project.architecture ? 1 : 0) + (project.journey.length > 0 ? 1 : 0)}`;
 
   return (
     <Layout>
@@ -170,9 +173,11 @@ const ProjectDetailsPage = () => {
         </ul>
       </section>
 
+      {project.architecture && <ArchitectureFigure diagram={project.architecture} label="04 — Architecture" />}
+
       {project.journey.length > 0 && (
         <section aria-labelledby="journey-title" className="bp-panel mt-6 flex flex-col gap-3.5 p-5 md:p-8">
-          <span className="bp-label">04 — Build log</span>
+          <span className="bp-label">{project.architecture ? "05" : "04"} — Build log</span>
           <h2 id="journey-title" className="m-0 mb-3 text-[28px] font-bold md:text-[32px]">Development journey</h2>
           <ol className="m-0 ml-5 list-none border-l-2 border-dashed border-border p-0 md:ml-[22px]">
             {project.journey.map((step, i) => (
@@ -211,7 +216,7 @@ const ProjectDetailsPage = () => {
 
       <section aria-labelledby="access-title" className="bp-panel mt-6 flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between md:p-8">
         <div className="flex flex-col gap-2">
-          <span className="bp-label">05 — Access</span>
+          <span className="bp-label">{accessNumber} — Access</span>
           <h2 id="access-title" className="m-0 text-2xl font-bold md:text-[26px]">Access the project</h2>
         </div>
         <div className="flex flex-col gap-3 md:flex-row">

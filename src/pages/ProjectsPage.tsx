@@ -148,7 +148,16 @@ const ProjectsPage = () => {
                     <span className="bp-label">Part {part} · {projectTypeLabel[project.type]}</span>
                     {project.featured && <span className="bp-label">★ Featured</span>}
                   </div>
-                  <h2 className="m-0 text-2xl font-bold leading-tight md:text-4xl md:tracking-[-0.01em]">{project.title}</h2>
+                  <h2 className="m-0 text-2xl font-bold leading-tight md:text-4xl md:tracking-[-0.01em]">
+                    <Link
+                      data-project-index={i}
+                      to={`/project/${project.slug}`}
+                      state={{ referrer: "projects" }}
+                      className="bp-hover-link underline decoration-2 underline-offset-4"
+                    >
+                      {project.title}
+                    </Link>
+                  </h2>
                   <p className="bp-muted m-0 max-w-[480px] text-[15px] leading-relaxed md:text-[17px]">{project.description}</p>
                   <ul aria-label="Tags" className="m-0 flex list-none flex-wrap gap-1.5 p-0">
                     {project.tags.slice(0, 4).map((tag) => (
@@ -156,7 +165,6 @@ const ProjectsPage = () => {
                     ))}
                   </ul>
                   <Link
-                    data-project-index={i}
                     to={`/project/${project.slug}`}
                     state={{ referrer: "projects" }}
                     className="bp-btn-secondary mt-2 self-start"

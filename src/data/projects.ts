@@ -1,3 +1,16 @@
+/** Diagram drawn as four SVGs in public/architecture: `<name>-<wide|stacked>-<light|dark>.svg`. */
+export interface ArchitectureDiagram {
+  name: string;
+  title: string;
+  caption: string;
+  alt: string;
+  /** Pixel sizes [width, height] of each layout, so the page doesn't jump while it loads. */
+  wide: [number, number];
+  stacked: [number, number];
+  /** The same information as text, for anyone who can't use the image. */
+  text: Array<{ heading: string; items: string[] }>;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -14,6 +27,8 @@ export interface Project {
   introVideoUrl?: string;
   /** External write-up. Renders a "More about development journey" link under the Journey section. */
   journeyDocUrl?: string;
+  /** Renders an architecture section after the technology stack. */
+  architecture?: ArchitectureDiagram;
   /** Deployed app URL. Renders a button next to the repo link. */
   liveUrl?: string;
   /** Text for the liveUrl button. Defaults to "Live Demo". */
@@ -56,6 +71,44 @@ export const projects: Project[] = [
       { title: "Testing it like a real user", url: "https://github.com/phuocnguyen2201/sd-chat/tree/main/maestro", description: "Every feature has a Maestro flow: sign-up and email confirmation, sending messages, images and files, forwarding, editing, pairing-code lockout, and backing up and restoring a key. The flows run in GitHub Actions. Jest unit tests for the encryption and pairing code run first, so a broken unit test stops the build before the 45-minute end-to-end run starts." },
     ],
     introVideoUrl: "https://www.youtube.com/shorts/wdZc6gx3-5s",
+    architecture: {
+      name: "sd-chat",
+      title: "Where data lives",
+      caption: "The app encrypts message text and files before upload. Supabase runs the chat. The Raspberry Pi keeps only the key backup. Bucket and function names are made up.",
+      alt: "Architecture diagram: the phone app exchanges encrypted files and messages with Supabase, and backs up a sealed identity key to a Raspberry Pi. Full text version below.",
+      wide: [1032, 1111],
+      stacked: [320, 3083],
+      text: [
+        { heading: "App (React Native + Expo, on the phone)", items: [
+          "Essential: the identity private key, in the phone's secure storage. It opens everything else.",
+          "Non-essential: conversation keys (unlocked again from the database copies), login session (stored encrypted; sign in again if lost), chat list cache (rebuilt when the app loads), and theme, PIN and fingerprint settings (set again on a new phone).",
+        ] },
+        { heading: "Supabase (cloud)", items: [
+          "Storage, essential: chat images and chat files, both encrypted. Non-essential: profile pictures.",
+          "Database, essential: messages (encrypted text), locked conversation keys (only members can unlock them), accounts and profiles, conversations and members, file records, and key backup settings (needed to open the Pi backup).",
+          "Database, non-essential: reactions, notification and device list, and short-lived pairing requests.",
+          "Each user can reach only their own chats. The server never holds an unlocked conversation key or identity key.",
+          "Edge Functions, which store nothing: ring-bell notifies the recipient, hand-over passes a sealed key to a new device, and say-goodbye removes the account.",
+        ] },
+        { heading: "Raspberry Pi (on-premise key vault, optional for each user)", items: [
+          "Requests pass through a secure tunnel (the only way in), a gateway that filters traffic, and a vault service that checks who is asking, then reach the local disk.",
+          "Essential: the sealed identity key, which the Pi can't open. Non-essential: the login check cache, refreshed automatically.",
+          "Users can make a new backup from any phone that still has the key.",
+        ] },
+        { heading: "How they connect", items: [
+          "App and Storage: upload and download encrypted files.",
+          "App and Database: read and write encrypted messages, with live updates.",
+          "App to Edge Functions: call a function for pairing or account deletion.",
+          "Database to Edge Functions to app: a new message triggers a push notification to the phone.",
+          "App and Raspberry Pi: back up or recover the sealed identity key.",
+        ] },
+        { heading: "If the phone is lost", items: [
+          "First, sign in on a new phone.",
+          "Then get the identity key back: pair with another device, or fetch the Pi backup and enter the recovery passphrase.",
+          "The identity key unlocks the conversation keys, which open the messages and files.",
+        ] },
+      ],
+    },
     journeyDocUrl: "https://1drv.ms/w/c/9fc74dfd7527badf/IQAe85qGhsMwSr2-7GTH2h0XAUm4nsXpWxilO0iM7Jz0Svo?e=Kz9idj",
     color: "bg-primary/10",
     accent: "bg-primary",
@@ -85,6 +138,45 @@ export const projects: Project[] = [
     techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Recharts", "Zod", "Supabase (Auth + Postgres)", "Playwright + @axe-core/playwright", "Lighthouse", "robots-parser + sitemap parsing", "Docker workers on a Raspberry Pi 4", "Netlify"],
     story: "",
     journey: [],
+    architecture: {
+      name: "accessibility-scan",
+      title: "Where data lives",
+      caption: "People start a check in the browser, a Raspberry Pi does the checking, and nearly everything worth keeping sits in one cloud database. Solid arrows carry data; dashed arrows are notifications. Names of functions, services, files and data groups are made up.",
+      alt: "Architecture diagram: the web app in the browser talks to Netlify and Supabase, and a Raspberry Pi does the checking. Almost all essential data is in the Supabase database. Full text version below.",
+      wide: [1032, 1059],
+      stacked: [320, 2818],
+      text: [
+        { heading: "User's browser (web app)", items: [
+          "People enter a website address to start a check. Results are loaded when viewed, not saved here, and progress runs in the background.",
+          "Essential: guest mode access. A guest's results can only be reopened in this browser.",
+          "Non-essential: member sign-in (replaced by signing in again), preferences (colour theme and email choice), and report copies in the downloads folder (Excel, CSV and Markdown) and email inbox (PDF, Excel and Markdown).",
+        ] },
+        { heading: "Netlify (runs the web app; keeps no user data)", items: [
+          "Functions: log-in signs people in and out, start-check adds a check to the queue, and make-report builds report downloads.",
+          "Non-essential: app settings (limits and connections, which can be re-entered).",
+        ] },
+        { heading: "Supabase (the main store)", items: [
+          "Database, essential: member accounts, the premium list (granted by hand), check history, detailed findings (issues, scores and audits), and personal markings (false alarms, exclusions and notes).",
+          "Database, non-essential: the job queue, score totals (can be added up again from findings), and the guest limiter, which spaces out checks by guests.",
+          "Services: results access shows people only their own results, live updates announces progress as it happens, and the sign-in service checks logins and sends account emails.",
+        ] },
+        { heading: "Raspberry Pi (does the checking; keeps nothing essential)", items: [
+          "Page checkers test public websites and make reports. The usage dashboard shows totals, for the owner only.",
+          "Local files, all non-essential: owner login (made again with one command), Pi settings (can be re-entered), and an activity log whose old entries are cleared by themselves.",
+        ] },
+        { heading: "Owner's browser (usage dashboard)", items: [
+          "Non-essential: owner sign-in, replaced by signing in again.",
+        ] },
+        { heading: "How they connect", items: [
+          "User's browser and Netlify, both ways: page views, sign-ins, new checks and downloads.",
+          "Netlify and Supabase: sign-ins, new checks and markings go to Supabase; accounts and results come back.",
+          "Supabase to the user's browser: their own results, plus notifications for live progress and for confirm-address and password-reset emails.",
+          "Supabase and Raspberry Pi: jobs, markings and usage totals go to the Pi; findings, scores and progress come back.",
+          "Raspberry Pi to the email service to the user: finished-report emails.",
+          "Owner's browser and Raspberry Pi, both ways: owner sign-in, usage totals and usage downloads.",
+        ] },
+      ],
+    },
     color: "bg-secondary/10",
     accent: "bg-secondary",
   },
