@@ -21,12 +21,15 @@ const THEMES = {
   dark: { bg: "#0B1220", line: "#60A5FA", ink: "#E6EEFF", muted: "#A9BBD8", minor: "rgba(96,165,250,0.10)", major: "rgba(96,165,250,0.22)" },
 };
 
+/** Width of a text in Latin characters; Chinese characters are nearly twice as wide. */
+const textWidth = (text: string) => [...text].reduce((w, ch) => w + (/[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 1.8 : 1), 0);
+
 /** Split a title into at most two lines of about `max` characters, ending in "…" when cut. */
 function wrapTitle(title: string, max = 15): string[] {
   const lines: string[] = [];
   let current = "";
   for (const word of title.split(/\s+/)) {
-    if (current && current.length + 1 + word.length > max) {
+    if (current && textWidth(`${current} ${word}`) > max) {
       lines.push(current);
       current = word;
     } else {
@@ -34,7 +37,11 @@ function wrapTitle(title: string, max = 15): string[] {
     }
   }
   lines.push(current);
-  if (lines.length > 2) return [lines[0], `${lines[1].slice(0, max - 1)}…`];
+  if (lines.length > 2) {
+    let second = lines[1];
+    while (textWidth(second) > max - 1) second = second.slice(0, -1);
+    return [lines[0], `${second}…`];
+  };
   return lines;
 }
 

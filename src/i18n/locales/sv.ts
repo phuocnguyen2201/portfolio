@@ -148,6 +148,7 @@ export const sv: Messages = {
       title: "Så fungerar skärmläsare",
       intro: "Olika skärmläsare kan läsa upp roll och innehåll i olika ordning. Det viktiga är att ",
       introStrong: "båda delarna finns med: elementets roll och det synliga innehållet",
+      introEnd: ".",
       roleFirst: "Först roll, sedan innehåll",
       contentFirst: "Först innehåll, sedan roll",
       role: "Roll:",

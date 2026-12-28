@@ -148,6 +148,7 @@ export const it: Messages = {
       title: "Come funzionano gli screen reader",
       intro: "A seconda dello screen reader, il ruolo e il contenuto possono essere letti in ordine diverso. L'importante è che ",
       introStrong: "ci siano entrambe le informazioni: il ruolo dell'elemento e il contenuto visibile",
+      introEnd: ".",
       roleFirst: "Prima il ruolo, poi il contenuto",
       contentFirst: "Prima il contenuto, poi il ruolo",
       role: "Ruolo:",

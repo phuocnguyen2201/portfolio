@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { useLanguage } from "../context/useLanguage";
-import { languages, type Lang } from "../i18n/languages";
+import { langTag, languages, type Lang } from "../i18n/languages";
 import Flag from "./Flag";
 
 /**
@@ -92,9 +92,11 @@ const LanguageSwitcher = () => {
         const text = previous + e.key.toLowerCase();
         typed.current = { text, at: e.timeStamp };
         const start = previous ? index : index + 1;
-        const match = languages
-          .map((_, i) => (start + i) % languages.length)
-          .find((i) => languages[i].name.toLowerCase().startsWith(text));
+        const order = languages.map((_, i) => (start + i) % languages.length);
+        // Codes are the fallback, so "zh" finds 简体中文 on a Latin keyboard.
+        const match =
+          order.find((i) => languages[i].name.toLowerCase().startsWith(text)) ??
+          order.find((i) => languages[i].code.startsWith(text));
         if (match !== undefined) focus(match);
       }
     }
@@ -148,7 +150,7 @@ const LanguageSwitcher = () => {
                 }}
                 role="option"
                 aria-selected={selected}
-                lang={l.code}
+                lang={langTag(l.code)}
                 tabIndex={-1}
                 onClick={() => void choose(l.code)}
                 onKeyDown={(e) => onOptionKeyDown(e, i)}

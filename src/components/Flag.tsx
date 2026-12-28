@@ -13,6 +13,13 @@ const nordicCross = (background: string, cross: string) => (
   </>
 );
 
+/** Five-pointed star as an SVG path, turned by `turn` degrees. */
+const star = (cx: number, cy: number, radius: number, turn = 0) =>
+  `M${[0, 144, 288, 72, 216]
+    .map((a) => ((a + turn - 90) * Math.PI) / 180)
+    .map((a) => `${(cx + radius * Math.cos(a)).toFixed(2)} ${(cy + radius * Math.sin(a)).toFixed(2)}`)
+    .join("L")}Z`;
+
 const unionJack = (clip: string) => (
   <>
     <clipPath id={clip}>
@@ -45,6 +52,15 @@ const Flag = ({ lang }: { lang: Lang }) => {
       </>
     ),
     it: stripes(["#009246", "#FFFFFF", "#CE2B37"], true),
+    zh: (
+      <>
+        <rect width="24" height="16" fill="#EE1C25" />
+        <path
+          fill="#FFFF00"
+          d={star(4, 4, 2.4) + star(8, 1.6, 0.8, 23) + star(9.6, 3.2, 0.8, 46) + star(9.6, 5.6, 0.8) + star(8, 7.2, 0.8, 21)}
+        />
+      </>
+    ),
   };
 
   return (

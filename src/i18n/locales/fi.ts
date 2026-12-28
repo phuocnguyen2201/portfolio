@@ -148,6 +148,7 @@ export const fi: Messages = {
       title: "Näin ruudunlukijat toimivat",
       intro: "Ruudunlukijat voivat lukea roolin ja sisällön eri järjestyksessä. Tärkeintä on, että ",
       introStrong: "molemmat tiedot ovat mukana: elementin rooli ja näkyvä sisältö",
+      introEnd: ".",
       roleFirst: "Ensin rooli, sitten sisältö",
       contentFirst: "Ensin sisältö, sitten rooli",
       role: "Rooli:",

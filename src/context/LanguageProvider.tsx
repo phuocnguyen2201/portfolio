@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { saveLanguage, type Lang } from "../i18n/languages";
+import { langTag, saveLanguage, type Lang } from "../i18n/languages";
 import { loadLocale, type Locale } from "../i18n/loadLocale";
 import { LanguageContext } from "./languageContext";
 
@@ -9,7 +9,7 @@ export const LanguageProvider = ({ initial, children }: { initial: Locale; child
 
   // Screen readers pick their voice, and browsers their hyphenation, from <html lang> (WCAG 3.1.1).
   useLayoutEffect(() => {
-    document.documentElement.lang = locale.lang;
+    document.documentElement.lang = langTag(locale.lang);
     document.querySelector('meta[name="description"]')?.setAttribute("content", locale.t.meta.description);
   }, [locale]);
 

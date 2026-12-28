@@ -112,7 +112,7 @@ export const en = {
   thumbnail: {
     preview: (title: string) => `${title} preview`,
     comingSoon: (title: string) => `${title}: preview image coming soon`,
-    // Drawn inside a fixed-size SVG: keep `pending` under 19 characters and the rest under 12.
+    // Drawn inside a fixed-size SVG: keep `pending` under 19 characters and the rest under 12 (10 and 6 in Chinese).
     pending: "PREVIEW PENDING",
     drawnBy: "DRAWN BY",
     sheet: "SHEET",
@@ -157,6 +157,7 @@ export const en = {
       intro:
         "Screen readers may announce the semantic role and the content in a different order depending on the implementation. The important part is that both pieces of ",
       introStrong: "information are present: the semantic role and the visible content",
+      introEnd: ".",
       roleFirst: "Role then content",
       contentFirst: "Content then role",
       role: "Role:",

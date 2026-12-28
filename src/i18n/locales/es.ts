@@ -148,6 +148,7 @@ export const es: Messages = {
       title: "Cómo funcionan los lectores de pantalla",
       intro: "Según el lector de pantalla, el rol y el contenido pueden leerse en distinto orden. Lo importante es que ",
       introStrong: "estén los dos datos: el rol del elemento y el contenido visible",
+      introEnd: ".",
       roleFirst: "Primero el rol, luego el contenido",
       contentFirst: "Primero el contenido, luego el rol",
       role: "Rol:",

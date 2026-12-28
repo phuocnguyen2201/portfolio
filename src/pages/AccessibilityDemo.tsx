@@ -70,7 +70,7 @@ const HowScreenReaderWorksSection = () => {
       </div>
       <h2 className="font-heading text-3xl font-bold mb-4">{t.reader.title}</h2>
       <p className="bp-muted mb-6 leading-relaxed">
-        {t.reader.intro}<b className="text-lg">{t.reader.introStrong}</b>.
+        {t.reader.intro}<b className="text-lg">{t.reader.introStrong}</b>{t.reader.introEnd}
       </p>
 
       <div className="grid gap-4 md:grid-cols-2 mb-4">

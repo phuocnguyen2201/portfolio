@@ -148,6 +148,7 @@ export const de: Messages = {
       title: "So funktionieren Screenreader",
       intro: "Je nach Screenreader werden Rolle und Inhalt in unterschiedlicher Reihenfolge vorgelesen. Wichtig ist, dass ",
       introStrong: "beide Informationen vorhanden sind: die Rolle des Elements und der sichtbare Inhalt",
+      introEnd: ".",
       roleFirst: "Erst Rolle, dann Inhalt",
       contentFirst: "Erst Inhalt, dann Rolle",
       role: "Rolle:",

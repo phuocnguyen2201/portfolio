@@ -1,7 +1,10 @@
-export type Lang = "en" | "sv" | "fi" | "fr" | "de" | "es" | "it";
+export type Lang = "en" | "sv" | "fi" | "fr" | "de" | "es" | "it" | "zh";
 
-/** Languages in the order the switcher shows them. `name` is each language's own name for itself. */
-export const languages: { code: Lang; name: string }[] = [
+/**
+ * Languages in the order the switcher shows them. `name` is each language's own name for itself.
+ * `tag` is the value for `lang` attributes when the code alone isn't specific enough.
+ */
+export const languages: { code: Lang; name: string; tag?: string }[] = [
   { code: "en", name: "English" },
   { code: "sv", name: "Svenska" },
   { code: "fi", name: "Suomi" },
@@ -9,7 +12,10 @@ export const languages: { code: Lang; name: string }[] = [
   { code: "de", name: "Deutsch" },
   { code: "es", name: "Español" },
   { code: "it", name: "Italiano" },
+  { code: "zh", name: "简体中文", tag: "zh-Hans" },
 ];
+
+export const langTag = (code: Lang): string => languages.find((l) => l.code === code)?.tag ?? code;
 
 const STORAGE_KEY = "lang";
 

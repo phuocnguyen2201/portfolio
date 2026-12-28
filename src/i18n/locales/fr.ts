@@ -148,6 +148,7 @@ export const fr: Messages = {
       title: "Comment fonctionnent les lecteurs d'écran",
       intro: "Selon le lecteur d'écran, le rôle et le contenu peuvent être annoncés dans un ordre différent. L'important est que ",
       introStrong: "les deux informations soient présentes : le rôle de l'élément et son contenu visible",
+      introEnd: ".",
       roleFirst: "Le rôle, puis le contenu",
       contentFirst: "Le contenu, puis le rôle",
       role: "Rôle :",

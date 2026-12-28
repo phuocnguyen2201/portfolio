@@ -19,6 +19,7 @@ const loaders: Record<Exclude<Lang, "en">, () => Promise<[Messages, ProjectTexts
   de: () => Promise.all([import("./locales/de").then((m) => m.de), import("./locales/de.projects").then((m) => m.projects)]),
   es: () => Promise.all([import("./locales/es").then((m) => m.es), import("./locales/es.projects").then((m) => m.projects)]),
   it: () => Promise.all([import("./locales/it").then((m) => m.it), import("./locales/it.projects").then((m) => m.projects)]),
+  zh: () => Promise.all([import("./locales/zh").then((m) => m.zh), import("./locales/zh.projects").then((m) => m.projects)]),
 };
 
 const translate = (project: Project, text?: ProjectText): Project => {
