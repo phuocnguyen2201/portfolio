@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import type { Project } from "../data/projects";
+import { useLanguage } from "../context/useLanguage";
 import { useTheme } from "../context/useTheme";
 import { toYouTubeEmbedUrl } from "../lib/youtube";
 
@@ -49,8 +50,9 @@ function youTubeStill(url?: string): string | null {
  */
 const ProjectThumbnail = ({ project, part = "", className = "", decorative = false }: Props) => {
   const { isDark } = useTheme();
+  const { t } = useLanguage();
   const uid = useId().replace(/:/g, "");
-  const imageAlt = decorative ? "" : `${project.title} preview`;
+  const imageAlt = decorative ? "" : t.thumbnail.preview(project.title);
   // If the image fails to load (removed video, blocked host), fall back to the placeholder sheet.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
@@ -84,14 +86,16 @@ type PlaceholderProps = {
 };
 
 export const BlueprintPlaceholder = ({ title, type, part, dark, id, className = "", decorative = false }: PlaceholderProps) => {
+  const { t } = useLanguage();
   const c = dark ? THEMES.dark : THEMES.light;
   const kind = type.toUpperCase();
+  const typeLabel = t.types[type].toUpperCase();
   const lines = wrapTitle(title);
   const stampY = 132 + lines.length * 34 - 6 + 14;
-  const label = part ? `PART ${part} · ${kind}` : kind;
+  const label = part ? `${t.common.part(part).toUpperCase()} · ${typeLabel}` : typeLabel;
   const a11y = decorative
     ? { "aria-hidden": true as const }
-    : { role: "img", "aria-label": `${title}: preview image coming soon` };
+    : { role: "img", "aria-label": t.thumbnail.comingSoon(title) };
 
   return (
     <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" className={`block w-full h-auto ${className}`} {...a11y}>
@@ -118,18 +122,18 @@ export const BlueprintPlaceholder = ({ title, type, part, dark, id, className = 
 
       <g transform={`translate(344 ${stampY})`}>
         <rect width="164" height="28" fill={c.bg} stroke={c.line} strokeWidth="1.5" strokeDasharray="5 4" />
-        <text x="82" y="18.5" fill={c.line} fontFamily={MONO} fontSize="11" letterSpacing="1.5" textAnchor="middle">PREVIEW PENDING</text>
+        <text x="82" y="18.5" fill={c.line} fontFamily={MONO} fontSize="11" letterSpacing="1.5" textAnchor="middle">{t.thumbnail.pending}</text>
       </g>
 
       <g fontFamily={MONO} fontSize="10" letterSpacing="1">
         <rect x="344" y="268" width="264" height="60" fill={c.bg} stroke={c.line} strokeWidth="1.5" />
         <line x1="344" y1="298" x2="608" y2="298" stroke={c.line} strokeWidth="1" />
         <line x1="476" y1="298" x2="476" y2="328" stroke={c.line} strokeWidth="1" />
-        <text x="354" y="288" fill={c.muted}>DRAWN BY</text>
+        <text x="354" y="288" fill={c.muted}>{t.thumbnail.drawnBy}</text>
         <text x="598" y="288" fill={c.ink} textAnchor="end" fontWeight="500">BRUCE NG / THE BUILDER</text>
-        <text x="354" y="317" fill={c.muted}>SHEET</text>
+        <text x="354" y="317" fill={c.muted}>{t.thumbnail.sheet}</text>
         <text x="466" y="317" fill={c.ink} textAnchor="end">{part || "—"}</text>
-        <text x="486" y="317" fill={c.muted}>SCALE</text>
+        <text x="486" y="317" fill={c.muted}>{t.thumbnail.scale}</text>
         <text x="598" y="317" fill={c.ink} textAnchor="end">1:1</text>
       </g>
     </svg>

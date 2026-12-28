@@ -39,6 +39,7 @@ export interface Project {
   accent: string;
 }
 
+/** English text. Translations live in src/i18n/locales/<lang>.projects.ts; update those with any change here. */
 export const projects: Project[] = [
   {
     slug: "sd-chat",
@@ -371,12 +372,4 @@ export const projects: Project[] = [
 export const projectPart = (slug: string): string => {
   const index = projects.findIndex((p) => p.slug === slug);
   return index < 0 ? "" : String.fromCharCode(65 + (index % 26));
-};
-
-export const projectTypeLabel: Record<Project["type"], string> = {
-  mobile: "Mobile",
-  web: "Web",
-  ai: "AI",
-  experience: "Experience",
-  others: "Others",
 };

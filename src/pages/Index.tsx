@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useLanguage } from "../context/useLanguage";
 import Layout from "../components/Layout";
 import HeroSection from "../components/HeroSection";
 import ProjectsSection from "../components/ProjectsSection";
@@ -8,10 +9,11 @@ import TestimonialsSection from "../components/TestimonialsSection";
 
 const Index = () => {
   const location = useLocation();
+  const { t } = useLanguage();
 
   useEffect(() => {
-    document.title = "Bruce Nguyen — The Builder";
-  }, []);
+    document.title = t.meta.home;
+  }, [t]);
 
   useEffect(() => {
     if (!location.hash) {

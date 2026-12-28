@@ -1,3 +1,4 @@
+import { useLanguage } from "../context/useLanguage";
 import SectionHeading from "./SectionHeading";
 
 const certificates = [
@@ -34,9 +35,11 @@ const certificates = [
 ];
 
 const CertificatesSection = () => {
+  const { t } = useLanguage();
+
   return (
     <section id="certificates" aria-labelledby="certificates-title">
-      <SectionHeading id="certificates-title" label="Sheet 03 — Certificates" title="Certified parts" />
+      <SectionHeading id="certificates-title" label={t.certificates.label} title={t.certificates.title} />
       <ul className="bp-panel m-0 list-none p-0">
         {certificates.map((cert, i) => (
           <li
@@ -47,8 +50,8 @@ const CertificatesSection = () => {
           >
             <span className="bp-mono bp-line-text text-xs md:text-[13px]">C-{String(i + 1).padStart(2, "0")}</span>
             <a href={cert.url} target="_blank" rel="noreferrer" className="bp-hover-link bp-ink self-start text-base font-bold leading-snug underline underline-offset-4 md:text-lg">
-              {cert.title}
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span lang="en">{cert.title}</span>
+              <span className="sr-only"> {t.common.opensInNewTab}</span>
             </a>
             <span className="bp-muted text-sm md:text-right md:text-[15px]">{cert.issuer}</span>
             <span className="bp-mono bp-muted text-xs md:text-right md:text-[13px]">{cert.year}</span>

@@ -1,4 +1,5 @@
 import type { ArchitectureDiagram } from "../data/projects";
+import { useLanguage } from "../context/useLanguage";
 import { useTheme } from "../context/useTheme";
 
 type Props = {
@@ -13,6 +14,7 @@ type Props = {
  */
 const ArchitectureFigure = ({ diagram, label }: Props) => {
   const { isDark } = useTheme();
+  const { t } = useLanguage();
   const src = (layout: "wide" | "stacked") =>
     `${import.meta.env.BASE_URL}architecture/${diagram.name}-${layout}-${isDark ? "dark" : "light"}.svg`;
 
@@ -22,6 +24,7 @@ const ArchitectureFigure = ({ diagram, label }: Props) => {
         <span className="bp-label">{label}</span>
         <h2 id="architecture-title" className="m-0 text-[28px] font-bold md:text-[32px]">{diagram.title}</h2>
         <p className="bp-muted m-0 text-base leading-relaxed md:text-[17px]">{diagram.caption}</p>
+        {t.project.diagramNote && <p className="bp-muted m-0 text-base leading-relaxed md:text-[17px]">{t.project.diagramNote}</p>}
       </div>
       <picture>
         <source media="(min-width: 1200px)" srcSet={src("wide")} width={diagram.wide[0]} height={diagram.wide[1]} />
@@ -37,7 +40,7 @@ const ArchitectureFigure = ({ diagram, label }: Props) => {
       </picture>
       <details className="mt-5 px-3 md:px-2">
         <summary className="bp-mono bp-line-text cursor-pointer py-3 text-sm font-medium underline underline-offset-4">
-          Text version of the diagram
+          {t.project.diagramText}
         </summary>
         {diagram.text.map(({ heading, items }) => (
           <div key={heading} className="mt-4">

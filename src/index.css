@@ -142,6 +142,15 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    /* Long words (Barrierefreiheit, Saavutettavuus) must not push a phone screen sideways. */
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 767px) {
+    h1, h2, h3 {
+      hyphens: auto;
+      hyphenate-limit-chars: 14 5 5;
+    }
   }
 
   /* Visible keyboard focus everywhere (WCAG 2.4.7). */

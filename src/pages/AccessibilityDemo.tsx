@@ -1,36 +1,42 @@
 import React, { useEffect } from "react";
+import { useLanguage } from "../context/useLanguage";
 import Layout from "../components/Layout";
 import heroImage from "../assets/hero.png";
 
 const AccessibilityDemo = () => {
+  const { t: messages } = useLanguage();
+  const t = messages.a11y;
+
   useEffect(() => {
-    document.title = "Accessibility Demo";
+    document.title = messages.meta.accessibility;
+  }, [messages]);
+
+  useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   const sections = [
-    { id: "screen-readers", label: "Screen readers" },
-    { id: "heading-order", label: "Heading order" },
-    { id: "color-contrast", label: "Color contrast" },
-    { id: "tab-order", label: "Tab order" },
-    { id: "alt-text", label: "Alt text" },
+    { id: "screen-readers", label: t.nav.screenReaders },
+    { id: "heading-order", label: t.nav.headingOrder },
+    { id: "color-contrast", label: t.nav.contrast },
+    { id: "tab-order", label: t.nav.tabOrder },
+    { id: "alt-text", label: t.nav.altText },
   ];
 
   return (
     <Layout>
       <section className="grid gap-6 pb-10 pt-8 md:grid-cols-12 md:items-start md:pt-12">
         <div className="flex flex-col gap-4 md:col-span-8">
-          <span className="bp-label">Sheet 03 — Accessibility</span>
+          <span className="bp-label">{t.label}</span>
           <h1 className="m-0 text-[38px] font-bold leading-[1.06] tracking-[-0.01em] md:text-[56px]">
-            Accessibility, shown not told
+            {t.title}
           </h1>
           <p className="bp-muted m-0 text-base leading-relaxed md:text-lg">
-            Interactive demos of the basics I check on every project — the same WCAG 2.1 and 2.2 AA rules this site is
-            built to follow. They help screen reader users, keyboard navigators, and people with low vision.
+            {t.intro}
           </p>
         </div>
-        <nav aria-label="On this page" className="bp-panel px-5 py-4 md:col-span-3 md:col-start-10">
-          <span className="bp-label">On this sheet</span>
+        <nav aria-label={t.onThisPage} className="bp-panel px-5 py-4 md:col-span-3 md:col-start-10">
+          <span className="bp-label">{t.onThisSheet}</span>
           <ol className="m-0 mt-2 list-none p-0">
             {sections.map((s, i) => (
               <li key={s.id}>
@@ -54,82 +60,87 @@ const AccessibilityDemo = () => {
   );
 };
 
-const HowScreenReaderWorksSection = () => (
-  <section id="screen-readers" className="brutal-card scroll-mt-6 md:p-8">
-    <div className="bp-label mb-3">
-      Screen Reader Demo
-    </div>
-    <h2 className="font-heading text-3xl font-bold mb-4">How Screen Reader Work</h2>
-    <p className="bp-muted mb-6 leading-relaxed">
-      Screen readers may announce the semantic role and the content in a different order depending on the implementation. The important part is that both pieces of <b className="text-lg">information are present: the semantic role and the visible content</b>.
-    </p>
+const HowScreenReaderWorksSection = () => {
+  const { t: { a11y: t } } = useLanguage();
 
-    <div className="grid gap-4 md:grid-cols-2 mb-4">
-      <div className="rounded border border-border bg-neutral-900 text-neutral-100 p-6">
-        <p className="font-semibold mb-3">Role then content</p>
-        <p className="text-lg">
-          <span className="font-semibold text-teal-300">Role:</span>{' '}
-          <span className="text-teal-300">button</span>{' '}
-          <span className="font-semibold text-yellow-300">Content:</span>{' '}
-          <span className="text-yellow-300">Submit</span>
-        </p>
-        <p className="text-lg mt-4">
-          <span className="font-semibold text-teal-300">Role:</span>{' '}
-          <span className="text-teal-300">heading level 2</span>{' '}
-          <span className="font-semibold text-yellow-300">Content:</span>{' '}
-          <span className="text-yellow-300">Section Two</span>
-        </p>
+  return (
+    <section id="screen-readers" className="brutal-card scroll-mt-6 md:p-8">
+      <div className="bp-label mb-3">
+        {t.reader.label}
       </div>
+      <h2 className="font-heading text-3xl font-bold mb-4">{t.reader.title}</h2>
+      <p className="bp-muted mb-6 leading-relaxed">
+        {t.reader.intro}<b className="text-lg">{t.reader.introStrong}</b>.
+      </p>
 
-      <div className="rounded border border-border bg-neutral-900 text-neutral-100 p-6">
-        <p className="font-semibold mb-3">Content then role</p>
-        <p className="text-lg">
-          <span className="font-semibold text-yellow-300">Content:</span>{' '}
-          <span className="text-yellow-300">Submit</span>{' '}
-          <span className="font-semibold text-teal-300">Role:</span>{' '}
-          <span className="text-teal-300">button</span>
-        </p>
-        <p className="text-lg mt-4">
-          <span className="font-semibold text-yellow-300">Content:</span>{' '}
-          <span className="text-yellow-300">Section Two</span>{' '}
-          <span className="font-semibold text-teal-300">Role:</span>{' '}
-          <span className="text-teal-300">heading level 2</span>
-        </p>
+      <div className="grid gap-4 md:grid-cols-2 mb-4">
+        <div className="rounded border border-border bg-neutral-900 text-neutral-100 p-6">
+          <p className="font-semibold mb-3">{t.reader.roleFirst}</p>
+          <p className="text-lg">
+            <span className="font-semibold text-teal-300">{t.reader.role}</span>{' '}
+            <span className="text-teal-300">{t.button}</span>{' '}
+            <span className="font-semibold text-yellow-300">{t.reader.content}</span>{' '}
+            <span className="text-yellow-300">{t.submit}</span>
+          </p>
+          <p className="text-lg mt-4">
+            <span className="font-semibold text-teal-300">{t.reader.role}</span>{' '}
+            <span className="text-teal-300">{t.heading(2)}</span>{' '}
+            <span className="font-semibold text-yellow-300">{t.reader.content}</span>{' '}
+            <span className="text-yellow-300">{t.sectionTwo}</span>
+          </p>
+        </div>
+
+        <div className="rounded border border-border bg-neutral-900 text-neutral-100 p-6">
+          <p className="font-semibold mb-3">{t.reader.contentFirst}</p>
+          <p className="text-lg">
+            <span className="font-semibold text-yellow-300">{t.reader.content}</span>{' '}
+            <span className="text-yellow-300">{t.submit}</span>{' '}
+            <span className="font-semibold text-teal-300">{t.reader.role}</span>{' '}
+            <span className="text-teal-300">{t.button}</span>
+          </p>
+          <p className="text-lg mt-4">
+            <span className="font-semibold text-yellow-300">{t.reader.content}</span>{' '}
+            <span className="text-yellow-300">{t.sectionTwo}</span>{' '}
+            <span className="font-semibold text-teal-300">{t.reader.role}</span>{' '}
+            <span className="text-teal-300">{t.heading(2)}</span>
+          </p>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 const HeadingOrderSection = () => {
+  const { t: { a11y: t } } = useLanguage();
   const [activeExample, setActiveExample] = React.useState('good');
 
   // Example headings are <p> styled as headings, so they don't add a second h1 or break this page's own outline.
   const goodHeadings = (
     <div className="brutal-card p-6 space-y-4">
       <div className="grid gap-3">
-        <div className="flex items-center justify-between rounded border border-border bg-muted p-3">
-          <p className="font-heading text-2xl font-bold m-0">Main Page Title</p>
-          <code className="text-sm text-muted-foreground">{`<h1>Main Page Title</h1>`}</code>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-border bg-muted p-3">
+          <p className="font-heading text-2xl font-bold m-0">{t.headings.mainTitle}</p>
+          <code className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{`<h1>${t.headings.mainTitle}</h1>`}</code>
         </div>
-        <div className="flex items-center justify-between rounded border border-border bg-muted p-3">
-          <p className="font-heading text-xl font-semibold m-0">Section One</p>
-          <code className="text-sm text-muted-foreground">{`<h2>Section One</h2>`}</code>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-border bg-muted p-3">
+          <p className="font-heading text-xl font-semibold m-0">{t.sectionOne}</p>
+          <code className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{`<h2>${t.sectionOne}</h2>`}</code>
         </div>
-        <div className="flex items-center justify-between rounded border border-border bg-muted p-3">
-          <p className="font-heading text-lg font-medium m-0">Subsection A</p>
-          <code className="text-sm text-muted-foreground">{`<h3>Subsection A</h3>`}</code>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-border bg-muted p-3">
+          <p className="font-heading text-lg font-medium m-0">{t.headings.subA}</p>
+          <code className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{`<h3>${t.headings.subA}</h3>`}</code>
         </div>
-        <div className="flex items-center justify-between rounded border border-border bg-muted p-3">
-          <p className="font-heading text-xl font-semibold m-0">Section Two</p>
-          <code className="text-sm text-muted-foreground">{`<h2>Section Two</h2>`}</code>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-border bg-muted p-3">
+          <p className="font-heading text-xl font-semibold m-0">{t.sectionTwo}</p>
+          <code className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{`<h2>${t.sectionTwo}</h2>`}</code>
         </div>
-        <div className="flex items-center justify-between rounded border border-border bg-muted p-3">
-          <p className="font-heading text-lg font-medium m-0">Subsection B</p>
-          <code className="text-sm text-muted-foreground">{`<h3>Subsection B</h3>`}</code>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-border bg-muted p-3">
+          <p className="font-heading text-lg font-medium m-0">{t.headings.subB}</p>
+          <code className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{`<h3>${t.headings.subB}</h3>`}</code>
         </div>
-        <div className="flex items-center justify-between rounded border border-border bg-muted p-3">
-          <p className="font-heading text-base font-medium m-0">Sub-subsection</p>
-          <code className="text-sm text-muted-foreground">{`<h4>Sub-subsection</h4>`}</code>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-border bg-muted p-3">
+          <p className="font-heading text-base font-medium m-0">{t.headings.subSub}</p>
+          <code className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{`<h4>${t.headings.subSub}</h4>`}</code>
         </div>
       </div>
     </div>
@@ -138,17 +149,17 @@ const HeadingOrderSection = () => {
   const badHeadings = (
     <div className="brutal-card p-6 space-y-4">
       <div className="grid gap-3">
-        <div className="flex items-center justify-between rounded border border-border bg-muted p-3">
-          <p className="font-heading text-2xl font-bold m-0">Main Page Title</p>
-          <code className="text-sm text-muted-foreground">{`<h1>Main Page Title</h1>`}</code>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-border bg-muted p-3">
+          <p className="font-heading text-2xl font-bold m-0">{t.headings.mainTitle}</p>
+          <code className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{`<h1>${t.headings.mainTitle}</h1>`}</code>
         </div>
-        <div className="flex items-center justify-between rounded border border-border bg-muted p-3">
-          <p className="font-heading text-lg font-medium m-0">Skipped to H3</p>
-          <code className="text-sm text-muted-foreground">{`<h3>Skipped to H3</h3>`}</code>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-border bg-muted p-3">
+          <p className="font-heading text-lg font-medium m-0">{t.headings.skipped}</p>
+          <code className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{`<h3>${t.headings.skipped}</h3>`}</code>
         </div>
-        <div className="flex items-center justify-between rounded border border-border bg-muted p-3">
-          <p className="font-heading text-xl font-semibold m-0">Back to H2 (confusing)</p>
-          <code className="text-sm text-muted-foreground">{`<h2>Back to H2 (confusing)</h2>`}</code>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-border bg-muted p-3">
+          <p className="font-heading text-xl font-semibold m-0">{t.headings.back}</p>
+          <code className="min-w-0 text-sm text-muted-foreground [overflow-wrap:anywhere]">{`<h2>${t.headings.back}</h2>`}</code>
         </div>
       </div>
     </div>
@@ -157,21 +168,21 @@ const HeadingOrderSection = () => {
   const screenReaderOutput = activeExample === 'good'
     ? (
       <>
-        <span className="text-yellow-300">Screen reader:</span>{' '}
-        <span className="text-yellow-300">Main Page Title</span>, <span className="text-teal-300">heading level 1</span>.{' '}
-        <span className="text-yellow-300">Section One</span>, <span className="text-teal-300">heading level 2</span>.{' '}
-        <span className="text-yellow-300">Subsection A</span>, <span className="text-teal-300">heading level 3</span>.{' '}
-        <span className="text-yellow-300">Section Two</span>, <span className="text-teal-300">heading level 2</span>.{' '}
-        <span className="text-yellow-300">Subsection B</span>, <span className="text-teal-300">heading level 3</span>.{' '}
-        <span className="text-yellow-300">Sub-subsection</span>, <span className="text-teal-300">heading level 4</span>.
+        <span className="text-yellow-300">{t.screenReader}</span>{' '}
+        <span className="text-yellow-300">{t.headings.mainTitle}</span>, <span className="text-teal-300">{t.heading(1)}</span>.{' '}
+        <span className="text-yellow-300">{t.sectionOne}</span>, <span className="text-teal-300">{t.heading(2)}</span>.{' '}
+        <span className="text-yellow-300">{t.headings.subA}</span>, <span className="text-teal-300">{t.heading(3)}</span>.{' '}
+        <span className="text-yellow-300">{t.sectionTwo}</span>, <span className="text-teal-300">{t.heading(2)}</span>.{' '}
+        <span className="text-yellow-300">{t.headings.subB}</span>, <span className="text-teal-300">{t.heading(3)}</span>.{' '}
+        <span className="text-yellow-300">{t.headings.subSub}</span>, <span className="text-teal-300">{t.heading(4)}</span>.
       </>
     ) : (
       <>
-        <span className="text-yellow-300">Screen reader:</span>{' '}
-        <span className="text-yellow-300">Main Page Title</span>, <span className="text-teal-300">heading level 1</span>.{' '}
-        <span className="text-yellow-300">Skipped to H3</span>, <span className="text-teal-300">heading level 3</span>.{' '}
-        <span className="text-yellow-300">Back to H2 (confusing)</span>, <span className="text-teal-300">heading level 2</span>.{' '}
-        <span className="text-teal-300">(User may be confused by skipped levels)</span>
+        <span className="text-yellow-300">{t.screenReader}</span>{' '}
+        <span className="text-yellow-300">{t.headings.mainTitle}</span>, <span className="text-teal-300">{t.heading(1)}</span>.{' '}
+        <span className="text-yellow-300">{t.headings.skipped}</span>, <span className="text-teal-300">{t.heading(3)}</span>.{' '}
+        <span className="text-yellow-300">{t.headings.back}</span>, <span className="text-teal-300">{t.heading(2)}</span>.{' '}
+        <span className="text-teal-300">{t.headings.confused}</span>
       </>
     );
 
@@ -179,42 +190,41 @@ const HeadingOrderSection = () => {
     <section id="heading-order" className="brutal-card scroll-mt-6 md:p-8">
         
       <div className="bp-label mb-3">
-        Practice 1
+        {t.practice(1)}
       </div>
-      <h2 className="font-heading text-3xl font-bold mb-4">Heading Order</h2>
+      <h2 className="font-heading text-3xl font-bold mb-4">{t.headings.title}</h2>
       <p className="bp-muted mb-6 leading-relaxed">
-        Proper heading hierarchy (h1 → h2 → h3 → h4 → h5 → h6) helps screen readers understand page structure.
-        Skipping heading levels can confuse users and make navigation difficult.
+        {t.headings.intro}
       </p>
 
       <div className="grid md:grid-cols-2 gap-6 mb-6">
-        <div>
-          <h3 className="font-heading text-xl font-semibold mb-3">Good Example: Proper Hierarchy</h3>
+        <div className="min-w-0">
+          <h3 className="font-heading text-xl font-semibold mb-3">{t.headings.goodTitle}</h3>
           <button
             className="brutal-btn text-sm border-[2px] px-4 py-2 mb-4"
             onClick={() => setActiveExample('good')}
             aria-pressed={activeExample === 'good'}
           >
-            Show Good Example
+            {t.headings.goodButton}
           </button>
           {activeExample === 'good' && goodHeadings}
         </div>
 
-        <div>
-          <h3 className="font-heading text-xl font-semibold mb-3">Bad Example: Skipped Levels</h3>
+        <div className="min-w-0">
+          <h3 className="font-heading text-xl font-semibold mb-3">{t.headings.badTitle}</h3>
           <button
             className="brutal-btn text-sm border-[2px] px-4 py-2 mb-4"
             onClick={() => setActiveExample('bad')}
             aria-pressed={activeExample === 'bad'}
           >
-            Show Bad Example
+            {t.headings.badButton}
           </button>
           {activeExample === 'bad' && badHeadings}
         </div>
       </div>
 
       <div className="bg-neutral-900 text-neutral-100 p-4 border-[2px] border-border">
-        <strong>Screen Reader Output:</strong><br />
+        <strong>{t.screenReaderOutput}</strong><br />
         <p className="text-lg leading-relaxed">{screenReaderOutput}</p>
       </div>
     </section>
@@ -222,6 +232,7 @@ const HeadingOrderSection = () => {
 };
 
 const ColorContrastSection = () => {
+  const { t: { a11y: t } } = useLanguage();
   const [textSize, setTextSize] = React.useState('small');
 
   const calculateContrast = (bg: string, fg: string) => {
@@ -241,28 +252,28 @@ const ColorContrastSection = () => {
       bg: '#ffffff',
       fg: '#000000',
       size: 'small',
-      text: 'Small text with good contrast',
+      text: t.contrast.smallGood,
       ratio: calculateContrast('#ffffff', '#000000')
     },
     {
       bg: '#ffffff',
       fg: '#777777',
       size: 'small',
-      text: 'Small text with poor contrast',
+      text: t.contrast.smallPoor,
       ratio: calculateContrast('#ffffff', '#777777')
     },
     {
       bg: '#ffffff',
       fg: '#000000',
       size: 'large',
-      text: 'Large text with good contrast',
+      text: t.contrast.largeGood,
       ratio: calculateContrast('#ffffff', '#000000')
     },
     {
       bg: '#ffffff',
       fg: '#999999',
       size: 'large',
-      text: 'Large text with poor contrast',
+      text: t.contrast.largePoor,
       ratio: calculateContrast('#ffffff', '#999999')
     }
   ];
@@ -270,33 +281,32 @@ const ColorContrastSection = () => {
   return (
     <section id="color-contrast" className="brutal-card scroll-mt-6 md:p-8">
       <div className="bp-label mb-3">
-        Practice 2
+        {t.practice(2)}
       </div>
-      <h2 className="font-heading text-3xl font-bold mb-4">Color Contrast</h2>
+      <h2 className="font-heading text-3xl font-bold mb-4">{t.contrast.title}</h2>
       <p className="bp-muted mb-6 leading-relaxed">
-        Text must have sufficient contrast against its background. WCAG requires 4.5:1 for small text (&lt;18pt)
-        and 3:1 for large text (≥18pt). Poor contrast makes content unreadable for users with visual impairments.
+        {t.contrast.intro}
       </p>
 
       <div className="grid md:grid-cols-2 gap-6 mb-6">
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           <button
             className="brutal-btn text-sm border-[2px] px-4 py-2"
             onClick={() => setTextSize('small')}
             aria-pressed={textSize === 'small'}
           >
-            Small Text Examples
+            {t.contrast.smallButton}
           </button>
           <button
             className="brutal-btn text-sm border-[2px] px-4 py-2"
             onClick={() => setTextSize('large')}
             aria-pressed={textSize === 'large'}
           >
-            Large Text Examples
+            {t.contrast.largeButton}
           </button>
         </div>
 
-        <div className="flex gap-4"> This example will show-up in accessibility scan tool.</div>
+        <div className="flex gap-4">{t.contrast.scanNote}</div>
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
@@ -316,47 +326,48 @@ const ColorContrastSection = () => {
                 {example.text}
               </div>
               <div className="mt-2 font-semibold" style={{ color: '#000000' }}>
-                Contrast Ratio: {example.ratio}:1
-                ({isPass(example.ratio, example.size) ? 'PASS' : 'FAIL'})
+                {t.contrast.ratio} {example.ratio}:1
+                ({isPass(example.ratio, example.size) ? t.contrast.pass : t.contrast.fail})
               </div>
             </div>
           ))}
       </div>
 
       <div className="bg-neutral-900 text-neutral-100 p-4 border-[2px] border-border mt-6">
-        <strong>Screen Reader Note:</strong><br />
-        Screen readers cannot detect contrast issues. Users with visual impairments may not be able to read low-contrast text.
+        <strong>{t.contrast.noteTitle}</strong><br />
+        {t.contrast.note}
       </div>
     </section>
   );
 };
 
 const TabOrderSection = () => {
+  const { t: { a11y: t } } = useLanguage();
   const [demoType, setDemoType] = React.useState('good');
 
   const goodOrder = (
     <div className="space-y-4">
       <div className="rounded border border-border bg-muted p-3">
         <label className="flex flex-col gap-2">
-          <span className="font-semibold">First name</span>
-          <input className="bp-input" type="text" placeholder="First name" />
+          <span className="font-semibold">{t.tab.firstName}</span>
+          <input className="bp-input" type="text" placeholder={t.tab.firstName} />
         </label>
-        <code className="text-sm text-muted-foreground block mt-3">{`<label><input type="text" placeholder="First name" /></label>`}</code>
+        <code className="text-sm text-muted-foreground block mt-3 [overflow-wrap:anywhere]">{`<label><input type="text" placeholder="${t.tab.firstName}" /></label>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
         <label className="flex flex-col gap-2">
-          <span className="font-semibold">Last name</span>
-          <input className="bp-input" type="text" placeholder="Last name" />
+          <span className="font-semibold">{t.tab.lastName}</span>
+          <input className="bp-input" type="text" placeholder={t.tab.lastName} />
         </label>
-        <code className="text-sm text-muted-foreground block mt-3">{`<label><input type="text" placeholder="Last name" /></label>`}</code>
+        <code className="text-sm text-muted-foreground block mt-3 [overflow-wrap:anywhere]">{`<label><input type="text" placeholder="${t.tab.lastName}" /></label>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
-        <button type="button" className="brutal-btn border-[2px] px-4 py-2">Submit</button>
-        <code className="text-sm text-muted-foreground block mt-3">{`<button type="button">Submit</button>`}</code>
+        <button type="button" className="brutal-btn border-[2px] px-4 py-2">{t.submit}</button>
+        <code className="text-sm text-muted-foreground block mt-3 [overflow-wrap:anywhere]">{`<button type="button">${t.submit}</button>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
-        <a href="#top" className="brutal-btn border-[2px] px-4 py-2">Back to top</a>
-        <code className="text-sm text-muted-foreground block mt-3">{`<a href="#top">Back to top</a>`}</code>
+        <a href="#top" className="brutal-btn border-[2px] px-4 py-2">{t.tab.backToTop}</a>
+        <code className="text-sm text-muted-foreground block mt-3 [overflow-wrap:anywhere]">{`<a href="#top">${t.tab.backToTop}</a>`}</code>
       </div>
     </div>
   );
@@ -365,25 +376,25 @@ const TabOrderSection = () => {
     <div className="space-y-4">
       <div className="rounded border border-border bg-muted p-3">
         <label className="flex flex-col gap-2">
-          <span className="font-semibold">First name</span>
-          <input className="bp-input" type="text" placeholder="First name" tabIndex={3} />
+          <span className="font-semibold">{t.tab.firstName}</span>
+          <input className="bp-input" type="text" placeholder={t.tab.firstName} tabIndex={3} />
         </label>
-        <code className="text-sm text-muted-foreground block mt-3">{`<label><input type="text" placeholder="First name" tabindex="3" /></label>`}</code>
+        <code className="text-sm text-muted-foreground block mt-3 [overflow-wrap:anywhere]">{`<label><input type="text" placeholder="${t.tab.firstName}" tabindex="3" /></label>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
         <label className="flex flex-col gap-2">
-          <span className="font-semibold">Last name</span>
-          <input className="bp-input" type="text" placeholder="Last name" tabIndex={1} />
+          <span className="font-semibold">{t.tab.lastName}</span>
+          <input className="bp-input" type="text" placeholder={t.tab.lastName} tabIndex={1} />
         </label>
-        <code className="text-sm text-muted-foreground block mt-3">{`<label><input type="text" placeholder="Last name" tabindex="1" /></label>`}</code>
+        <code className="text-sm text-muted-foreground block mt-3 [overflow-wrap:anywhere]">{`<label><input type="text" placeholder="${t.tab.lastName}" tabindex="1" /></label>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
-        <button type="button" className="brutal-btn border-[2px] px-4 py-2" tabIndex={2}>Submit</button>
-        <code className="text-sm text-muted-foreground block mt-3">{`<button type="button" tabindex="2">Submit</button>`}</code>
+        <button type="button" className="brutal-btn border-[2px] px-4 py-2" tabIndex={2}>{t.submit}</button>
+        <code className="text-sm text-muted-foreground block mt-3 [overflow-wrap:anywhere]">{`<button type="button" tabindex="2">${t.submit}</button>`}</code>
       </div>
       <div className="rounded border border-border bg-muted p-3">
-        <a href="#top" className="brutal-btn border-[2px] px-4 py-2" tabIndex={4}>Back to top</a>
-        <code className="text-sm text-muted-foreground block mt-3">{`<a href="#top" tabindex="4">Back to top</a>`}</code>
+        <a href="#top" className="brutal-btn border-[2px] px-4 py-2" tabIndex={4}>{t.tab.backToTop}</a>
+        <code className="text-sm text-muted-foreground block mt-3 [overflow-wrap:anywhere]">{`<a href="#top" tabindex="4">${t.tab.backToTop}</a>`}</code>
       </div>
     </div>
   );
@@ -391,87 +402,86 @@ const TabOrderSection = () => {
   const screenReaderOutput = demoType === 'good'
     ? (
       <>
-        <span className="text-yellow-300">Screen reader focus order:</span>{' '}
-        <span className="text-yellow-300">First name</span>, <span className="text-teal-300">edit text</span>.{' '}
-        <span className="text-yellow-300">Last name</span>, <span className="text-teal-300">edit text</span>.{' '}
-        <span className="text-yellow-300">Submit</span>, <span className="text-teal-300">button</span>.{' '}
-        <span className="text-yellow-300">Back to top</span>, <span className="text-teal-300">link</span>.
+        <span className="text-yellow-300">{t.tab.output}</span>{' '}
+        <span className="text-yellow-300">{t.tab.firstName}</span>, <span className="text-teal-300">{t.editText}</span>.{' '}
+        <span className="text-yellow-300">{t.tab.lastName}</span>, <span className="text-teal-300">{t.editText}</span>.{' '}
+        <span className="text-yellow-300">{t.submit}</span>, <span className="text-teal-300">{t.button}</span>.{' '}
+        <span className="text-yellow-300">{t.tab.backToTop}</span>, <span className="text-teal-300">{t.link}</span>.
       </>
     ) : (
       <>
-        <span className="text-yellow-300">Screen reader focus order:</span>{' '}
-        <span className="text-yellow-300">Last name</span>, <span className="text-teal-300">edit text</span>.{' '}
-        <span className="text-yellow-300">Submit</span>, <span className="text-teal-300">button</span>.{' '}
-        <span className="text-yellow-300">First name</span>, <span className="text-teal-300">edit text</span>.{' '}
-        <span className="text-yellow-300">Back to top</span>, <span className="text-teal-300">link</span>.{' '}
-        <span className="text-teal-300">(Confusing order due to tabindex values)</span>
+        <span className="text-yellow-300">{t.tab.output}</span>{' '}
+        <span className="text-yellow-300">{t.tab.lastName}</span>, <span className="text-teal-300">{t.editText}</span>.{' '}
+        <span className="text-yellow-300">{t.submit}</span>, <span className="text-teal-300">{t.button}</span>.{' '}
+        <span className="text-yellow-300">{t.tab.firstName}</span>, <span className="text-teal-300">{t.editText}</span>.{' '}
+        <span className="text-yellow-300">{t.tab.backToTop}</span>, <span className="text-teal-300">{t.link}</span>.{' '}
+        <span className="text-teal-300">{t.tab.confusing}</span>
       </>
     );
 
   return (
     <section id="tab-order" className="brutal-card scroll-mt-6 md:p-8">
       <div className="bp-label mb-3">
-        Practice 3
+        {t.practice(3)}
       </div>
-      <h2 className="font-heading text-3xl font-bold mb-4">Tab Order (Keyboard Navigation)</h2>
+      <h2 className="font-heading text-3xl font-bold mb-4">{t.tab.title}</h2>
       <p className="bp-muted mb-6 leading-relaxed">
-        Keyboard users navigate using Tab key. Elements should be focused in a logical order matching visual layout.
-        Avoid positive tabindex values as they disrupt natural tab order. Use tabindex="0" only for custom focusable elements.
+        {t.tab.intro}
       </p>
 
-      <div className="flex gap-4 mb-6">
+      <div className="flex flex-wrap gap-4 mb-6">
         <button
           className="brutal-btn text-sm border-[2px] px-4 py-2"
           onClick={() => setDemoType('good')}
           aria-pressed={demoType === 'good'}
         >
-          Good Tab Order
+          {t.tab.goodButton}
         </button>
         <button
           className="brutal-btn text-sm border-[2px] px-4 py-2"
           onClick={() => setDemoType('bad')}
           aria-pressed={demoType === 'bad'}
         >
-          Bad Tab Order (tabindex)
+          {t.tab.badButton}
         </button>
       </div>
 
       <div className="brutal-card p-6 mb-6">
-        <p className="mb-4">Try tabbing through these elements:</p>
+        <p className="mb-4">{t.tab.tryIt}</p>
         {demoType === 'good' ? goodOrder : badOrder}
       </div>
 
       <div className="bg-neutral-900 text-neutral-100 p-4 border-[2px] border-border">
-        <strong>Screen Reader Focus Order:</strong><br />
+        <strong>{t.tab.outputTitle}</strong><br />
         <p className="text-lg leading-relaxed">{screenReaderOutput}</p>
       </div>
 
       <p className="text-sm text-muted-foreground mt-4">
-        <strong>Note:</strong> tabindex="0" is acceptable for making non-native elements focusable.
-        Positive tabindex values (1, 2, 3...) should never be used as they break logical navigation.
+        <strong>{t.tab.noteTitle}</strong> {t.tab.note}
       </p>
     </section>
   );
 };
 
 const ImageDescriptionSection = () => {
+  const { t: { a11y: t } } = useLanguage();
   const [activeImage, setActiveImage] = React.useState('informative');
 
   const images = {
     informative: {
       src: heroImage,
-      alt: 'Layered square icon representing stacked content or components',
-      description: 'Informative image with descriptive alt text'
+      alt: t.alt.sample,
+      description: t.alt.informative
     },
     decorative: {
       src: heroImage,
       alt: '',
-      description: 'Decorative image with empty alt attribute'
+      description: t.alt.decorative
     },
     missing: {
       src: heroImage,
       alt: undefined,
-      description: 'Image with missing alt attribute (bad practice)'
+      description: t.alt.missing
     }
   };
 
@@ -479,43 +489,42 @@ const ImageDescriptionSection = () => {
   const screenReaderOutput = activeImage === 'informative'
     ? (
       <>
-        <span className="text-yellow-300">Screen reader:</span>{' '}
-        <span className="text-yellow-300">Layered square icon representing stacked content or components</span>,{' '}
-        <span className="text-teal-300">image</span>
+        <span className="text-yellow-300">{t.screenReader}</span>{' '}
+        <span className="text-yellow-300">{t.alt.sample}</span>,{' '}
+        <span className="text-teal-300">{t.image}</span>
       </>
     ) : activeImage === 'decorative'
     ? (
       <>
-        <span className="text-yellow-300">Screen reader:</span>{' '}
-        <span className="text-teal-300">(Image ignored - no announcement)</span>
+        <span className="text-yellow-300">{t.screenReader}</span>{' '}
+        <span className="text-teal-300">{t.alt.ignored}</span>
       </>
     ) : (
       <>
-        <span className="text-yellow-300">Screen reader:</span>{' '}
-        <span className="text-yellow-300">Team Photo</span>, <span className="text-teal-300">image</span>{' '}
-        <span className="text-teal-300">(Generic announcement, user gets no useful information)</span>
+        <span className="text-yellow-300">{t.screenReader}</span>{' '}
+        <span className="text-yellow-300">{t.alt.teamPhoto}</span>, <span className="text-teal-300">{t.image}</span>{' '}
+        <span className="text-teal-300">{t.alt.generic}</span>
       </>
     );
 
   return (
     <section id="alt-text" className="brutal-card scroll-mt-6 md:p-8">
       <div className="bp-label mb-3">
-        Practice 4
+        {t.practice(4)}
       </div>
-      <h2 className="font-heading text-3xl font-bold mb-4">Image Description (Alt Text)</h2>
+      <h2 className="font-heading text-3xl font-bold mb-4">{t.alt.title}</h2>
       <p className="bp-muted mb-6 leading-relaxed">
-        Images need appropriate alt text for screen readers. Informative images should have descriptive alt text.
-        Purely decorative images should have alt="" to be ignored by screen readers. Missing alt text results in generic announcements.
+        {t.alt.intro}
       </p>
 
-      <div className="flex flex-wrap gap-4 mb-6" role="group" aria-label="Image description examples">
+      <div className="flex flex-wrap gap-4 mb-6" role="group" aria-label={t.alt.group}>
         <button
           type="button"
           className="brutal-btn text-sm border-[2px] px-4 py-2"
           onClick={() => setActiveImage('informative')}
           aria-pressed={activeImage === 'informative'}
         >
-          Informative Image
+          {t.alt.informativeButton}
         </button>
         <button
           type="button"
@@ -523,7 +532,7 @@ const ImageDescriptionSection = () => {
           onClick={() => setActiveImage('decorative')}
           aria-pressed={activeImage === 'decorative'}
         >
-          Decorative Image
+          {t.alt.decorativeButton}
         </button>
         <button
           type="button"
@@ -531,7 +540,7 @@ const ImageDescriptionSection = () => {
           onClick={() => setActiveImage('missing')}
           aria-pressed={activeImage === 'missing'}
         >
-          Missing Alt Text
+          {t.alt.missingButton}
         </button>
       </div>
 
@@ -543,12 +552,12 @@ const ImageDescriptionSection = () => {
             className="w-full max-w-md border-[2px] border-border mb-4 aspect-[3/2] object-cover"
           />
           <figcaption className="font-semibold mb-2">{currentImage.description}</figcaption>
-          <p className="text-sm text-muted-foreground">Alt text: "{currentImage.alt || '(empty)'}"</p>
+          <p className="text-sm text-muted-foreground">{t.alt.altText} "{currentImage.alt || t.alt.empty}"</p>
         </figure>
         <div className="rounded border border-border bg-muted p-4">
-          <p className="font-semibold mb-3">Markup Example</p>
-          <code className="block whitespace-pre-wrap text-sm text-muted-foreground">
-            {activeImage === 'informative' && `<img src="hero.png" alt="Layered square icon representing stacked content or components" />`}
+          <p className="font-semibold mb-3">{t.alt.markup}</p>
+          <code className="block whitespace-pre-wrap text-sm text-muted-foreground [overflow-wrap:anywhere]">
+            {activeImage === 'informative' && `<img src="hero.png" alt="${t.alt.sample}" />`}
             {activeImage === 'decorative' && `<img src="hero.png" alt="" />`}
             {activeImage === 'missing' && `<img src="hero.png" />`}
           </code>
@@ -556,7 +565,7 @@ const ImageDescriptionSection = () => {
       </div>
 
       <div className="bg-neutral-900 text-neutral-100 p-4 border-[2px] border-border">
-        <strong>Screen Reader Output:</strong><br />
+        <strong>{t.screenReaderOutput}</strong><br />
         <p className="text-lg leading-relaxed">{screenReaderOutput}</p>
       </div>
       

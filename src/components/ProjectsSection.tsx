@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { projects, projectPart, projectTypeLabel } from "../data/projects";
+import { useLanguage } from "../context/useLanguage";
+import { projectPart } from "../data/projects";
 import ProjectThumbnail from "./ProjectThumbnail";
 import SectionHeading from "./SectionHeading";
 
@@ -10,6 +11,7 @@ import SectionHeading from "./SectionHeading";
  * No autoplay, so nothing moves unless the visitor asks (WCAG 2.2.2).
  */
 const ProjectsSection = () => {
+  const { t, projects } = useLanguage();
   const featured = projects.filter((p) => p.featured);
   const [index, setIndex] = useState(0);
   const count = featured.length;
@@ -22,21 +24,21 @@ const ProjectsSection = () => {
     <section id="projects" aria-labelledby="selected-work">
       <SectionHeading
         id="selected-work"
-        label="Sheet 02 — Featured parts"
-        title="Selected work"
+        label={t.featured.label}
+        title={t.featured.title}
         action={
           <Link to="/projects" className="bp-link">
-            All projects<span aria-hidden="true"> →</span>
+            {t.featured.all}<span aria-hidden="true"> →</span>
           </Link>
         }
       />
 
-      <div aria-roledescription="carousel" aria-label="Selected work" className="bp-panel">
+      <div role="group" aria-roledescription={t.featured.carousel} aria-label={t.featured.title} className="bp-panel">
         <div aria-live="polite" className="p-4 md:p-7">
           <div
             role="group"
-            aria-roledescription="slide"
-            aria-label={`${index + 1} of ${count}`}
+            aria-roledescription={t.featured.slide}
+            aria-label={t.featured.position(index + 1, count)}
             className="grid gap-5 md:grid-cols-12 md:gap-8"
           >
             <div className="md:col-span-7">
@@ -44,7 +46,7 @@ const ProjectsSection = () => {
             </div>
             <div className="flex flex-col justify-center gap-3.5 md:col-span-5">
               <span className="bp-label">
-                Part {projectPart(current.slug)} · {projectTypeLabel[current.type]}
+                {t.common.part(projectPart(current.slug))} · {t.types[current.type]}
               </span>
               <h3 className="m-0 text-2xl font-bold leading-tight md:text-[32px]">
                 <Link
@@ -56,27 +58,27 @@ const ProjectsSection = () => {
                 </Link>
               </h3>
               <p className="bp-muted m-0 text-[15px] leading-relaxed md:text-[17px]">{current.description}</p>
-              <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags">
+              <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label={t.common.tags}>
                 {current.tags.slice(0, 3).map((tag) => (
                   <li key={tag} className="bp-chip">{tag}</li>
                 ))}
               </ul>
               <Link to={`/project/${current.slug}`} state={{ referrer: "home" }} className="bp-link self-start">
-                Read the build notes<span aria-hidden="true"> →</span>
-                <span className="sr-only"> about {current.title}</span>
+                {t.common.readNotes}<span aria-hidden="true"> →</span>
+                <span className="sr-only">: {current.title}</span>
               </Link>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center justify-between border-t-2 border-border px-3 py-2 md:px-7 md:py-3">
+        <div className="flex flex-wrap items-center justify-between gap-y-2 border-t-2 border-border px-3 py-2 md:px-7 md:py-3">
           <div className="flex items-center">
             {featured.map((p, k) => (
               <button
                 key={p.slug}
                 type="button"
                 onClick={() => go(k)}
-                aria-label={`Show project ${k + 1}: ${p.title}`}
+                aria-label={t.featured.show(k + 1, p.title)}
                 aria-current={k === index ? "true" : undefined}
                 className="bp-hover-dot flex h-11 w-9 items-center justify-center md:w-11"
               >
@@ -90,11 +92,11 @@ const ProjectsSection = () => {
               {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
             </span>
           </div>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => go(index - 1)} aria-label="Previous project" className="bp-hover-fill flex h-12 w-12 items-center justify-center border-2 border-border bp-line-text" style={{ background: "var(--bp-bg)" }}>
+          <div className="ml-auto flex gap-2">
+            <button type="button" onClick={() => go(index - 1)} aria-label={t.featured.previous} className="bp-hover-fill flex h-12 w-12 items-center justify-center border-2 border-border bp-line-text" style={{ background: "var(--bp-bg)" }}>
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="Next project" className="bp-hover-fill flex h-12 w-12 items-center justify-center border-2 border-border bp-line-text" style={{ background: "var(--bp-bg)" }}>
+            <button type="button" onClick={() => go(index + 1)} aria-label={t.featured.next} className="bp-hover-fill flex h-12 w-12 items-center justify-center border-2 border-border bp-line-text" style={{ background: "var(--bp-bg)" }}>
               <ChevronRight size={20} aria-hidden="true" />
             </button>
           </div>
